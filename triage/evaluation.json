@@ -1,0 +1,166 @@
+{
+  "reports": [
+    {
+      "sanitizer": "address",
+      "asan_error": "heap-buffer-overflow",
+      "access": "WRITE",
+      "access_size": 2,
+      "ubsan_error": null,
+      "summary": "heap-buffer-overflow /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29 in memcpy",
+      "frames": [
+        "memcpy",
+        "handle_blob",
+        "npr_parse",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "malloc",
+        "handle_blob",
+        "npr_parse",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ],
+      "top_frame": "memcpy",
+      "file": "heap-buffer-overflow.txt",
+      "bug_class": "heap-buffer-overflow",
+      "cluster": "72b837cad303"
+    },
+    {
+      "sanitizer": "undefined",
+      "asan_error": null,
+      "access": null,
+      "access_size": null,
+      "ubsan_error": "load of address 0x50200000001f with insufficient space for an object of type 'uint8_t'",
+      "summary": null,
+      "frames": [
+        "handle_index",
+        "npr_parse",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ],
+      "top_frame": "handle_index",
+      "file": "out-of-bounds-read.txt",
+      "bug_class": "out-of-bounds-read",
+      "cluster": "52b4c4dc9646"
+    },
+    {
+      "sanitizer": "undefined",
+      "asan_error": null,
+      "access": null,
+      "access_size": null,
+      "ubsan_error": "signed integer overflow: -1577058304 * 64 cannot be represented in type 'int'",
+      "summary": null,
+      "frames": [
+        "handle_alloc",
+        "npr_parse",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ],
+      "top_frame": "handle_alloc",
+      "file": "signed-integer-overflow.txt",
+      "bug_class": "signed-integer-overflow",
+      "cluster": "bebbe4854a38"
+    },
+    {
+      "sanitizer": "address",
+      "asan_error": "heap-use-after-free",
+      "access": "READ",
+      "access_size": 1,
+      "ubsan_error": null,
+      "summary": "heap-use-after-free lab/vuln/npr.c:99 in handle_lifetime",
+      "frames": [
+        "handle_lifetime",
+        "npr_parse",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "free",
+        "handle_lifetime",
+        "npr_parse",
+        "main",
+        "__libc_start_main",
+        "_start",
+        "malloc",
+        "handle_lifetime",
+        "npr_parse",
+        "main",
+        "__libc_start_main",
+        "_start"
+      ],
+      "top_frame": "handle_lifetime",
+      "file": "use-after-free.txt",
+      "bug_class": "use-after-free",
+      "cluster": "8bffb6ceecc7"
+    }
+  ],
+  "clusters": {
+    "52b4c4dc9646": [
+      "out-of-bounds-read.txt"
+    ],
+    "72b837cad303": [
+      "heap-buffer-overflow.txt"
+    ],
+    "8bffb6ceecc7": [
+      "use-after-free.txt"
+    ],
+    "bebbe4854a38": [
+      "signed-integer-overflow.txt"
+    ]
+  },
+  "evaluation": {
+    "total": 4,
+    "correct": 4,
+    "accuracy": 1.0,
+    "per_class": {
+      "heap-buffer-overflow": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "out-of-bounds-read": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "signed-integer-overflow": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "use-after-free": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      }
+    },
+    "details": [
+      {
+        "file": "heap-buffer-overflow.txt",
+        "expected": "heap-buffer-overflow",
+        "predicted": "heap-buffer-overflow",
+        "correct": true
+      },
+      {
+        "file": "out-of-bounds-read.txt",
+        "expected": "out-of-bounds-read",
+        "predicted": "out-of-bounds-read",
+        "correct": true
+      },
+      {
+        "file": "signed-integer-overflow.txt",
+        "expected": "signed-integer-overflow",
+        "predicted": "signed-integer-overflow",
+        "correct": true
+      },
+      {
+        "file": "use-after-free.txt",
+        "expected": "use-after-free",
+        "predicted": "use-after-free",
+        "correct": true
+      }
+    ]
+  }
+}

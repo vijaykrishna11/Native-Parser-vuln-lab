@@ -1,0 +1,46 @@
+[
+  {
+    "source_crash": "52b4c4dc9646.bin",
+    "cluster_key": "out-of-bounds-read|handle_index,npr_parse,main",
+    "handler": "handle_index",
+    "expected_bug_class": "out-of-bounds-read",
+    "original_size": 20,
+    "minimized_size": 13,
+    "minimized_still_crashes_vuln_same_key": true,
+    "minimized_clean_on_fixed": true,
+    "minimized_hex": "4e505231010001001102000f00"
+  },
+  {
+    "source_crash": "72b837cad303.bin",
+    "cluster_key": "heap-buffer-overflow|memcpy,handle_blob,npr_parse",
+    "handler": "handle_blob",
+    "expected_bug_class": "heap-buffer-overflow",
+    "original_size": 20,
+    "minimized_size": 14,
+    "minimized_still_crashes_vuln_same_key": true,
+    "minimized_clean_on_fixed": true,
+    "minimized_hex": "4e50523101000100100300000000"
+  },
+  {
+    "source_crash": "8bffb6ceecc7.bin",
+    "cluster_key": "use-after-free|handle_lifetime,npr_parse,main",
+    "handler": "handle_lifetime",
+    "expected_bug_class": "use-after-free",
+    "original_size": 20,
+    "minimized_size": 13,
+    "minimized_still_crashes_vuln_same_key": true,
+    "minimized_clean_on_fixed": true,
+    "minimized_hex": "4e505231010001001202003f00"
+  },
+  {
+    "source_crash": "bebbe4854a38.bin",
+    "cluster_key": "signed-integer-overflow|handle_alloc,npr_parse,main",
+    "handler": "handle_alloc",
+    "expected_bug_class": "signed-integer-overflow",
+    "original_size": 19,
+    "minimized_size": 15,
+    "minimized_still_crashes_vuln_same_key": true,
+    "minimized_clean_on_fixed": true,
+    "minimized_hex": "4e50523101000100130400000000a2"
+  }
+]

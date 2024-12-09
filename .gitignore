@@ -1,0 +1,10 @@
+build/
+__pycache__/
+*.gcov
+*.gcda
+*.gcno
+crash-*
+leak-*
+timeout-*
+oom-*
+.DS_Store

@@ -1,0 +1,9 @@
+# libFuzzer dictionary for the NPR1 format.
+# Magic + version, and one token per record-type byte so the fuzzer can
+# splice valid record headers into mutated inputs.
+magic="NPR1\x01\x00"
+type_text="\x01"
+type_blob="\x10"
+type_index="\x11"
+type_lifetime="\x12"
+type_alloc="\x13"

@@ -1,0 +1,70 @@
+{
+  "engine": "python-mutational (deterministic, seeded) driving gcc ASan/UBSan build; NOT libFuzzer/AFL++ (unavailable locally)",
+  "target": "build/parse_vuln",
+  "seed": 20261228,
+  "workers": 8,
+  "duration_seconds": 240.21,
+  "executions": 35328,
+  "executions_per_second": 147.1,
+  "crash_inputs": 5083,
+  "timeouts": 0,
+  "unique_crashes": 4,
+  "unique": [
+    {
+      "cluster_hash": "72b837cad303",
+      "bug_class": "heap-buffer-overflow",
+      "top_frame": "memcpy",
+      "frames": [
+        "memcpy",
+        "handle_blob",
+        "npr_parse"
+      ],
+      "summary": "heap-buffer-overflow /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29 in memcpy",
+      "first_input_size": 20,
+      "first_seen_at_execution": 512,
+      "count": 1345
+    },
+    {
+      "cluster_hash": "52b4c4dc9646",
+      "bug_class": "out-of-bounds-read",
+      "top_frame": "handle_index",
+      "frames": [
+        "handle_index",
+        "npr_parse",
+        "main"
+      ],
+      "summary": null,
+      "first_input_size": 20,
+      "first_seen_at_execution": 512,
+      "count": 1372
+    },
+    {
+      "cluster_hash": "bebbe4854a38",
+      "bug_class": "signed-integer-overflow",
+      "top_frame": "handle_alloc",
+      "frames": [
+        "handle_alloc",
+        "npr_parse",
+        "main"
+      ],
+      "summary": null,
+      "first_input_size": 19,
+      "first_seen_at_execution": 512,
+      "count": 1272
+    },
+    {
+      "cluster_hash": "8bffb6ceecc7",
+      "bug_class": "use-after-free",
+      "top_frame": "handle_lifetime",
+      "frames": [
+        "handle_lifetime",
+        "npr_parse",
+        "main"
+      ],
+      "summary": "heap-use-after-free lab/vuln/npr.c:99 in handle_lifetime",
+      "first_input_size": 20,
+      "first_seen_at_execution": 512,
+      "count": 1094
+    }
+  ]
+}
