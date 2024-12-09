@@ -1,0 +1,25 @@
+{
+  "hardened": {
+    "pie": true,
+    "nx_stack": true,
+    "relro": true,
+    "bind_now_full_relro": true,
+    "stack_canary": true,
+    "fortify_chk_symbols": [
+      "__printf_chk"
+    ]
+  },
+  "unhardened": {
+    "pie": false,
+    "nx_stack": false,
+    "relro": false,
+    "bind_now_full_relro": false,
+    "stack_canary": false,
+    "fortify_chk_symbols": [
+      "__fread_chk",
+      "__memcpy_chk",
+      "__printf_chk"
+    ]
+  },
+  "tool": "readelf (binutils); checksec not installed locally"
+}

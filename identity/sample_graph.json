@@ -1,0 +1,40 @@
+{
+  "comment": "Synthetic Azure-style estate for attack-path modelling. Not a real tenant.",
+  "nodes": [
+    {"id": "internet", "type": "external"},
+    {"id": "user:alice", "type": "human", "mfa": true, "last_login_days": 2},
+    {"id": "user:bob", "type": "human", "mfa": false, "last_login_days": 120},
+    {"id": "user:carol", "type": "human", "mfa": true, "last_login_days": 1},
+    {"id": "sp:parser-service", "type": "workload", "credential_age_days": 400},
+    {"id": "sp:ci-deployer", "type": "workload", "credential_age_days": 30},
+    {"id": "svc:parser", "type": "service"},
+    {"id": "svc:telemetry", "type": "service"},
+    {"id": "data:customer-records", "type": "data", "sensitivity": "high"},
+    {"id": "data:telemetry-logs", "type": "data", "sensitivity": "medium"},
+    {"id": "role:contributor", "type": "role"},
+    {"id": "role:owner", "type": "role"}
+  ],
+  "edges": [
+    {"from": "internet", "to": "svc:parser", "kind": "network-reachable"},
+    {"from": "user:alice", "to": "svc:telemetry", "kind": "read"},
+    {"from": "user:bob", "to": "sp:parser-service", "kind": "can-assume"},
+    {"from": "user:carol", "to": "role:contributor", "kind": "assigned"},
+    {"from": "sp:parser-service", "to": "data:telemetry-logs", "kind": "write"},
+    {"from": "sp:parser-service", "to": "data:customer-records", "kind": "read"},
+    {"from": "sp:ci-deployer", "to": "svc:parser", "kind": "deploy"},
+    {"from": "role:contributor", "to": "sp:ci-deployer", "kind": "can-assume"},
+    {"from": "role:contributor", "to": "role:owner", "kind": "can-escalate-via-role-assignment"},
+    {"from": "svc:parser", "to": "sp:parser-service", "kind": "runs-as"},
+    {"from": "svc:telemetry", "to": "data:telemetry-logs", "kind": "read"}
+  ],
+  "policies": [
+    {"principal": "sp:parser-service", "actions": ["Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"],
+     "scope": "/subscriptions/lab/resourceGroups/parser", "not_actions": []},
+    {"principal": "user:bob", "actions": ["Microsoft.Authorization/roleAssignments/write"],
+     "scope": "/subscriptions/lab", "not_actions": []},
+    {"principal": "sp:ci-deployer", "actions": ["*"],
+     "scope": "/subscriptions/lab/resourceGroups/parser", "not_actions": []},
+    {"principal": "user:alice", "actions": ["Microsoft.Insights/logs/read"],
+     "scope": "/subscriptions/lab/resourceGroups/parser", "not_actions": []}
+  ]
+}

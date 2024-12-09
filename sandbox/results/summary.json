@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "name": "valid input parses in sandbox",
+      "pass": true,
+      "detail": "rc=0 OK"
+    },
+    {
+      "name": "malformed rejected in sandbox",
+      "pass": true,
+      "detail": "rc=2 REJECT"
+    },
+    {
+      "name": "vuln crash contained by parent",
+      "pass": true,
+      "detail": "rc=3 CONTAINED signal 11"
+    },
+    {
+      "name": "seccomp blocks open() with EPERM",
+      "pass": true,
+      "detail": "rc=42 CHILD_EXIT 42"
+    },
+    {
+      "name": "RLIMIT_AS blocks 1 GiB alloc",
+      "pass": true,
+      "detail": "rc=42 CHILD_EXIT 42"
+    },
+    {
+      "name": "spin killed (RLIMIT_CPU/watchdog)",
+      "pass": true,
+      "detail": "rc=3 CONTAINED signal 9"
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "overhead": {
+    "inputs": 100,
+    "sandboxed_median_ms": 11.434,
+    "plain_cli_asan_median_ms": 12.217,
+    "note": "plain CLI is the ASan/UBSan build; sandbox worker is hardened non-ASan, so this bounds fork+seccomp cost, not a like-for-like parser race"
+  },
+  "seccomp": "raw BPF allowlist installed in child (PR_SET_NO_NEW_PRIVS + SECCOMP_SET_MODE_FILTER); blocked-open self-test is the evidence it is enforced"
+}

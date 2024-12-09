@@ -1,0 +1,36 @@
+{
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "client": "python ssl default verification + lab CA, min TLS1.2",
+  "cases": [
+    {
+      "case": "valid CA-signed localhost",
+      "accepted": true,
+      "expected_accept": true,
+      "pass": true,
+      "detail": "TLS TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 data=b'hello\\n'"
+    },
+    {
+      "case": "self-signed localhost",
+      "accepted": false,
+      "expected_accept": false,
+      "pass": true,
+      "detail": "cert verification failed: self-signed certificate"
+    },
+    {
+      "case": "CA-signed wrong host",
+      "accepted": false,
+      "expected_accept": false,
+      "pass": true,
+      "detail": "cert verification failed: Hostname mismatch, certificate is not valid for 'localhost'."
+    },
+    {
+      "case": "CA-signed expired",
+      "accepted": false,
+      "expected_accept": false,
+      "pass": true,
+      "detail": "cert verification failed: certificate has expired"
+    }
+  ],
+  "passed": 4,
+  "total": 4
+}

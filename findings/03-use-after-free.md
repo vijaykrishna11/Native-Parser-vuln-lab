@@ -18,7 +18,7 @@
   within the first 512 executions of the 2026-12-28 campaign
 
 ## Minimized reproducer
-`tests/regressions/use-after-free.bin` (13 bytes):
+`tests/regressions/use-after-free.hex` (13 bytes):
 ```
 4e505231 0100 0100 12 0200 3f 00
 "NPR1"   v1   1 rec  LIFETIME len=2  flags=0x3f (bit0 set), data=00
@@ -49,5 +49,5 @@ Searched `lab/vuln/npr.c` for every `free()` and subsequent use:
 No other lifetime variant exists in the lab codebase.
 
 ## Regression test
-`tests/run_tests.py`: `use-after-free.bin` must crash vuln with a
+`tests/run_tests.py`: `use-after-free.hex` must crash vuln with a
 sanitizer report and pass clean on fixed. Part of `make test`.

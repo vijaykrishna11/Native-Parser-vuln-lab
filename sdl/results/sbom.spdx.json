@@ -1,0 +1,1163 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "native-parser-vuln-lab-sbom",
+  "documentNamespace": "https://example.invalid/native-parser-vuln-lab/sbom-2.0.0",
+  "creationInfo": {
+    "created": "2026-12-28T00:00:00Z",
+    "creators": [
+      "Tool: sdl/sbom.py"
+    ]
+  },
+  "packages": [
+    {
+      "name": "native-parser-vuln-lab",
+      "SPDXID": "SPDXRef-Package-lab",
+      "versionInfo": "2.0.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": true,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "19d90a65df01eccaaafa54bd2a4042210354ccf2f4c596b7c3f49b37bdd3dfd6"
+        }
+      ]
+    },
+    {
+      "name": "python3-stdlib",
+      "SPDXID": "SPDXRef-Package-python",
+      "versionInfo": "Python 3.12.3",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false
+    },
+    {
+      "name": "gcc",
+      "SPDXID": "SPDXRef-Package-gcc",
+      "versionInfo": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false
+    }
+  ],
+  "files": [
+    {
+      "fileName": "./.github/dependabot.yml",
+      "SPDXID": "SPDXRef-File-dd4fbda47e51",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "883b95e3be554fbadd92b315e4a8c6ea6ca688b64924e22dd61222b07f683507"
+        }
+      ]
+    },
+    {
+      "fileName": "./.github/workflows/ci.yml",
+      "SPDXID": "SPDXRef-File-b803fcb7f17e",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2c2983cffe040ae45100eb70a25e3c2ef334215f09b0de74c7ea90efd2cacd54"
+        }
+      ]
+    },
+    {
+      "fileName": "./.github/workflows/codeql.yml",
+      "SPDXID": "SPDXRef-File-12783128521e",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "08f6fa46376ccb18749fc86b02b75a26e4f7aef9a2289e98a890fc48c867a0e3"
+        }
+      ]
+    },
+    {
+      "fileName": "./.gitignore",
+      "SPDXID": "SPDXRef-File-bc37d034bad5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "078a84c18af06f598e7120ed284b9285af9666d0962b25e16a491c4fa8cfb1b1"
+        }
+      ]
+    },
+    {
+      "fileName": "./LICENSE",
+      "SPDXID": "SPDXRef-File-c693279643b8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ca887b6185f26caa9677c962d5525c1427a48fd7459e01dd7f91819ef228b9ef"
+        }
+      ]
+    },
+    {
+      "fileName": "./Makefile",
+      "SPDXID": "SPDXRef-File-76ed074a9305",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b1d64359d182ff815785a298fcb0f0fe0446df0ef33cf04566b43ade22ad0212"
+        }
+      ]
+    },
+    {
+      "fileName": "./README.md",
+      "SPDXID": "SPDXRef-File-b33563055168",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d3206c54190d48151d047e4380a7cdd4d9b35aae958095784dda77496111a449"
+        }
+      ]
+    },
+    {
+      "fileName": "./ai-security/README.md",
+      "SPDXID": "SPDXRef-File-a7a332362c93",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e1aa28659a023b31c5f53e182ef522a0f711a6ea5612e928b15fe94f2789b06a"
+        }
+      ]
+    },
+    {
+      "fileName": "./ai-security/dataset.json",
+      "SPDXID": "SPDXRef-File-b9974a836d9d",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "686055d6f0732e90536ba3d3c53b07cdca4fd3ae57cf808f592d8e6c0ea27449"
+        }
+      ]
+    },
+    {
+      "fileName": "./ai-security/guardrails.py",
+      "SPDXID": "SPDXRef-File-58fa30778d29",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "98af8e4481ab5a3068fb43267c3592ff96b7d47eb29ed8fea82dda8ac9313fde"
+        }
+      ]
+    },
+    {
+      "fileName": "./ai-security/results/summary.json",
+      "SPDXID": "SPDXRef-File-945416551654",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ef76ed75cc90b27d31090d27b3122f219f23acce573ec8764aacfb32cf89fd69"
+        }
+      ]
+    },
+    {
+      "fileName": "./audit/threat-model-template.md",
+      "SPDXID": "SPDXRef-File-7872bf1b1670",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b440880df4741f241580dd81544b40b2375c760d06dbde11b0a17cf396e44281"
+        }
+      ]
+    },
+    {
+      "fileName": "./audit/track-b-target-selection.md",
+      "SPDXID": "SPDXRef-File-4f04235af674",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3a2eb6b49473f149f0223de84518ae3146000f49ac73b654f703eb67db429f27"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/README.md",
+      "SPDXID": "SPDXRef-File-81fcf2557c46",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "63533bdda1646ac8557758d0c5facf532b5249ddd6e1d2c41b680a5f714d4d91"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/minimize.py",
+      "SPDXID": "SPDXRef-File-af8e5ebc1a69",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f4f2327a57b77923fdf845810c8b4cdbb3c04e41bcba7f4a8c743cd68cb05b7c"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/crashes/52b4c4dc9646.hex",
+      "SPDXID": "SPDXRef-File-625d527bcf2a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0968213a146cd729bbaa7fa92aabd33292f4388b220f50078f09b672885ec80c"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/crashes/52b4c4dc9646.txt",
+      "SPDXID": "SPDXRef-File-f8518d662bf9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "af7fde39d8184bb490f27f487a5a67c4caa56e3f84ed028a5835064cc9d0e2ff"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/crashes/72b837cad303.hex",
+      "SPDXID": "SPDXRef-File-f0d5a8bce400",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9256891126589af68932578c56abbca6171c85b1176e9610f81a240d278855b2"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/crashes/72b837cad303.txt",
+      "SPDXID": "SPDXRef-File-ceefa541809f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e024a0940355c85001893c284867f186d425acf7a2f92c4d736b9f944390a410"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/crashes/8bffb6ceecc7.hex",
+      "SPDXID": "SPDXRef-File-176aa3e924c2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5c2eb9124a533179f4436939721167f4fbf5ab93a04332a499a0233f164f6457"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/crashes/8bffb6ceecc7.txt",
+      "SPDXID": "SPDXRef-File-3efcde54de41",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6d917675cf9c73b0b9b767ad927264c3c375ea0d477c81bc382995034fdc7bcc"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/crashes/bebbe4854a38.hex",
+      "SPDXID": "SPDXRef-File-fbf28b303ebc",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7bff26a7eff610054aaf0a3b91681d80ed279e9023cbd6e2d86e0cdf1cbf2d2c"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/crashes/bebbe4854a38.txt",
+      "SPDXID": "SPDXRef-File-581aab9cfb3d",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1b2a1f44a645b1e621db506fffe0a3c3f38782569879ac0f0e04ece2ddbc8ab7"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/minimized.json",
+      "SPDXID": "SPDXRef-File-ea253eb9774c",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c7f792c823b31a70c4d635ead167f728ef1e6686e7b1031be82b7478faf39b1a"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/results-2026-12-28/summary.json",
+      "SPDXID": "SPDXRef-File-c2295215480a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d59eff0fdd820e330fb4c14dc4a3c3308577e7d9a20e6955eea5d9c61e80aca6"
+        }
+      ]
+    },
+    {
+      "fileName": "./campaigns/run_campaign.py",
+      "SPDXID": "SPDXRef-File-6748dc47a929",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "086b65600a7d17342954a9220bb4dcbd563805a03955849bcb0bb2e65444aa0a"
+        }
+      ]
+    },
+    {
+      "fileName": "./common/__init__.py",
+      "SPDXID": "SPDXRef-File-91ce45d38121",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "fileName": "./common/hexio.py",
+      "SPDXID": "SPDXRef-File-8017fec8a8a3",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a25b08108db690d6b06ca03e66342970affcf2c00ad57db9b3fe8cb73af581fc"
+        }
+      ]
+    },
+    {
+      "fileName": "./corpus/seeds/seed_alloc.hex",
+      "SPDXID": "SPDXRef-File-d8c2d92e3ae5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d46a40145624627969055b106a07733ad5086fe4348bce0e44a2e828a0227862"
+        }
+      ]
+    },
+    {
+      "fileName": "./corpus/seeds/seed_blob.hex",
+      "SPDXID": "SPDXRef-File-30e895b45d62",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6d95b87e7ebbd04b476c864f4bf9c9a79a6cbc89d0537a0aaa3f01ced9f061db"
+        }
+      ]
+    },
+    {
+      "fileName": "./corpus/seeds/seed_index.hex",
+      "SPDXID": "SPDXRef-File-980c35d82db4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e09e0c4d82ba49d29caad5c6bb643c2bf38e9f8fa73467fe84980b4b544d3709"
+        }
+      ]
+    },
+    {
+      "fileName": "./corpus/seeds/seed_lifetime.hex",
+      "SPDXID": "SPDXRef-File-ec786e958d0a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "274822feeff6545b5de01883a2f43ce464eefa4d133844084ca5d48c60116a53"
+        }
+      ]
+    },
+    {
+      "fileName": "./corpus/seeds/seed_multi.hex",
+      "SPDXID": "SPDXRef-File-67530bdf6db0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "608b89f6ad01c9801657a775037aec32b6a54bdd7f862bf70ec57a3b3987d8b8"
+        }
+      ]
+    },
+    {
+      "fileName": "./corpus/seeds/seed_text.hex",
+      "SPDXID": "SPDXRef-File-c3208f5c05ec",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "22d3cadf6b251b81c9e0f32ac11a3eb3cdc312b7c78476156e8c0d6bee9ec36a"
+        }
+      ]
+    },
+    {
+      "fileName": "./corpus/seeds/seed_unknown.hex",
+      "SPDXID": "SPDXRef-File-c58b2494a424",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f6694a16957503504556b5c803c012799ef29982637daa0b39f93a6e05f7046d"
+        }
+      ]
+    },
+    {
+      "fileName": "./crypto/README.md",
+      "SPDXID": "SPDXRef-File-03ffd99608a7",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c27080d41a11a5d632395be1d87324975f085401cc439d557a1841fa15864ec1"
+        }
+      ]
+    },
+    {
+      "fileName": "./crypto/results/summary.json",
+      "SPDXID": "SPDXRef-File-efd9669a2c2d",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ac6be7eb68a2bf44d63e677a7b0c48c66f5cf48430f42aa019efe95930941c6c"
+        }
+      ]
+    },
+    {
+      "fileName": "./crypto/tls_audit.py",
+      "SPDXID": "SPDXRef-File-f0ecec5f188a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "db54668a35429d4837da6d31bbd3c0f94c0eb988b59a8e2a4a0c0e4e0df0a485"
+        }
+      ]
+    },
+    {
+      "fileName": "./detection/README.md",
+      "SPDXID": "SPDXRef-File-0657d1311612",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f49899a9452d4eb687063cfe5c18cd94b944605e77e2cc96da4f9335492d1bac"
+        }
+      ]
+    },
+    {
+      "fileName": "./detection/evaluate.py",
+      "SPDXID": "SPDXRef-File-83ca6c49f83f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d9cd5ebc902d14aa0812b55ba5fad88828c89af5e888905eb0689b5f537caa2e"
+        }
+      ]
+    },
+    {
+      "fileName": "./detection/fixtures/attack.jsonl",
+      "SPDXID": "SPDXRef-File-bd35dfb545ee",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5973472d6ca36d92997de0dcde1b185a4a5a80a17a5e9a427b7a182f396a9a03"
+        }
+      ]
+    },
+    {
+      "fileName": "./detection/fixtures/benign.jsonl",
+      "SPDXID": "SPDXRef-File-66a306f03e5c",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0fc81ad797566f58e2d01a861d3639f41e501e7e14316ac524c0685a2ae50d96"
+        }
+      ]
+    },
+    {
+      "fileName": "./detection/queries.kql",
+      "SPDXID": "SPDXRef-File-20d54c5bb366",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "501ebd0a58c4ff0fc999966a2ba726729376e75ddb094d4886b360fe46c64965"
+        }
+      ]
+    },
+    {
+      "fileName": "./detection/results/summary.json",
+      "SPDXID": "SPDXRef-File-cde7cae2998a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2ec034f1a25d6af077b60319fcc7aa1defcac7b89c696e09c9d8b4b711ef80f5"
+        }
+      ]
+    },
+    {
+      "fileName": "./detection/rules.py",
+      "SPDXID": "SPDXRef-File-68dc7a06683a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4685bee1cf47b5d256ae56d96378929cff440e704d88c58126e5d961f4998a2d"
+        }
+      ]
+    },
+    {
+      "fileName": "./detection/sigma-rules.yml",
+      "SPDXID": "SPDXRef-File-6597e7410caf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0f6c4ae87b23b5ecc86236d912fc5867a10246e777c23cbd1d871c84074dfb1c"
+        }
+      ]
+    },
+    {
+      "fileName": "./differential/README.md",
+      "SPDXID": "SPDXRef-File-069dbb86d8d3",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cb25d47af443f29dbf3f48c71e6d002555ea4fd11d68397007fe2253ec4c0e35"
+        }
+      ]
+    },
+    {
+      "fileName": "./differential/reference_parser.py",
+      "SPDXID": "SPDXRef-File-36bb2e6d0d3d",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "31ea7593fb0c250a96b1b801bfd1f664e43106df603e986c590e94abcefa5ccd"
+        }
+      ]
+    },
+    {
+      "fileName": "./differential/results/summary.json",
+      "SPDXID": "SPDXRef-File-edbc977d8b06",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6ce1f590e8705b556f40d4799806f1e0f843ffdf75da64871da39eee4f604085"
+        }
+      ]
+    },
+    {
+      "fileName": "./differential/run_differential.py",
+      "SPDXID": "SPDXRef-File-314d20a10b59",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d38e5a783a58f0861d43a192149a656e7662ac0a4a9c5bbc1b7e5c06fe3de72c"
+        }
+      ]
+    },
+    {
+      "fileName": "./docs/ROLE_MAP.md",
+      "SPDXID": "SPDXRef-File-502fd4c8accc",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5fc20198cc3977a2e9ea1328145412f9f763c160a3637fc6892ba4185b53c80a"
+        }
+      ]
+    },
+    {
+      "fileName": "./findings/01-heap-buffer-overflow.md",
+      "SPDXID": "SPDXRef-File-8ef891b0fe98",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9060cdb424ce1748df7f88542291aa4356f012fb18fb2f2a688dfcd22476bcdb"
+        }
+      ]
+    },
+    {
+      "fileName": "./findings/02-out-of-bounds-read.md",
+      "SPDXID": "SPDXRef-File-04188e9b5fbe",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0c1750bf60929009fbdc46ad575b6eeb3471eef537e57f62494b4f383fd12710"
+        }
+      ]
+    },
+    {
+      "fileName": "./findings/03-use-after-free.md",
+      "SPDXID": "SPDXRef-File-693a57b46e7f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a0e31b9f5482ff16178b7599d7610f001e810286b92524898750fcc2379a2661"
+        }
+      ]
+    },
+    {
+      "fileName": "./findings/04-signed-integer-overflow.md",
+      "SPDXID": "SPDXRef-File-c06f4f749051",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5b39bd00d72e78cfb80529b5763357f120117c7881ccfc0543adba05cb49ca52"
+        }
+      ]
+    },
+    {
+      "fileName": "./harness/fuzz_npr.c",
+      "SPDXID": "SPDXRef-File-4441915c4885",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1d037e6c5c6ffa49f5ff91cd109286100635f6422975f0193a9e49890cd2862e"
+        }
+      ]
+    },
+    {
+      "fileName": "./harness/make_seeds.py",
+      "SPDXID": "SPDXRef-File-231ce14612d5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "266e2c67814547ac8006218124ae7a90cb7845f2385368c4997d1f4dd74fb908"
+        }
+      ]
+    },
+    {
+      "fileName": "./harness/npr.dict",
+      "SPDXID": "SPDXRef-File-29c69b0d24fb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "42203bd97e9d8458f2f6503be320cf435b4dfa7c9142b3620faae59ff565c3b7"
+        }
+      ]
+    },
+    {
+      "fileName": "./identity/README.md",
+      "SPDXID": "SPDXRef-File-5bf5629dc2e1",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "300f3b077de4ab6256db82d9c4bbda0b8a752fd19c87ec9cdaecc106002019be"
+        }
+      ]
+    },
+    {
+      "fileName": "./identity/attack_path.py",
+      "SPDXID": "SPDXRef-File-727a47e29db0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9df2375a04e241f526e76e1b3863e3d62079d95baad2d29b6814c636660787fd"
+        }
+      ]
+    },
+    {
+      "fileName": "./identity/queries.kql",
+      "SPDXID": "SPDXRef-File-e316458221a0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ad87d5011125dc801ac3a18c08e17989815db6d6b384f28f0718ddc0cc403a90"
+        }
+      ]
+    },
+    {
+      "fileName": "./identity/results/summary.json",
+      "SPDXID": "SPDXRef-File-563c2fd3ae0f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "186edca7fbeca602c9bbb0d7d0ed9c18b1cb4511426ec56f71dfe7f688f45a40"
+        }
+      ]
+    },
+    {
+      "fileName": "./identity/sample_graph.json",
+      "SPDXID": "SPDXRef-File-8830e101e950",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "00c3fd1249f4939da259ee0be9e90a823fe4a4d2e0db198b9db959f838b7c742"
+        }
+      ]
+    },
+    {
+      "fileName": "./ir/RUNBOOK.md",
+      "SPDXID": "SPDXRef-File-8740c36d5039",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6cd59fc02faea4a076bd8a25faee1ce084fc571a6cf30c105cce0e8e7f142541"
+        }
+      ]
+    },
+    {
+      "fileName": "./lab/cli/main.c",
+      "SPDXID": "SPDXRef-File-fff1ac5778f8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bf71094ef088daaabf546f24d213e0c913915750639e35883341deaf2d9acbc9"
+        }
+      ]
+    },
+    {
+      "fileName": "./lab/fixed/npr.c",
+      "SPDXID": "SPDXRef-File-f80736ca0c07",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f816cee716902346f97633900573477ea261494b070f85102fba35b4596fcb78"
+        }
+      ]
+    },
+    {
+      "fileName": "./lab/include/npr.h",
+      "SPDXID": "SPDXRef-File-9c4a4e9c446f",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "80a40a10d723e41f852a476d55d57dd94befb6ec78b0f2b3477b2ddba70f79c1"
+        }
+      ]
+    },
+    {
+      "fileName": "./lab/vuln/npr.c",
+      "SPDXID": "SPDXRef-File-05b360062a64",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d69cc20a9a902b2622c2f92763817dc90dd08d1105ee960815bf04f3ed29965b"
+        }
+      ]
+    },
+    {
+      "fileName": "./notes/memory-bug-classes.md",
+      "SPDXID": "SPDXRef-File-14a4a492f75b",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e66485222c505dbe50760183c6e1d53c98da909adabedf03c9c3665bc443a329"
+        }
+      ]
+    },
+    {
+      "fileName": "./reverse-engineering/README.md",
+      "SPDXID": "SPDXRef-File-5baee59445c2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "283367f8a66d501a5fdaf89678fda81eacaad771fdd891cd81421394f745e50d"
+        }
+      ]
+    },
+    {
+      "fileName": "./reverse-engineering/analyze.py",
+      "SPDXID": "SPDXRef-File-32ee3c327da1",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f68027ff736622ce1eaa2c926c8ed10209c83f69c4d57d81481803afb5134089"
+        }
+      ]
+    },
+    {
+      "fileName": "./reverse-engineering/mitigations.py",
+      "SPDXID": "SPDXRef-File-954773dee7b0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "727ab5a8ab0b193d53bbf5b2e6144b23856cadcf949c4480a17af0c0ef514663"
+        }
+      ]
+    },
+    {
+      "fileName": "./reverse-engineering/mystery.c",
+      "SPDXID": "SPDXRef-File-8bf33375cf3a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4897d2f0975631e9d6a463aa85903e72fdad2cbeed2f1e9033d5dba182384329"
+        }
+      ]
+    },
+    {
+      "fileName": "./reverse-engineering/results/candidate_valid.hex",
+      "SPDXID": "SPDXRef-File-2353496179b3",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "84e6d5812dd5cea05a65fe419caf81e8ea416cf4f3128c99240297b2f5892288"
+        }
+      ]
+    },
+    {
+      "fileName": "./reverse-engineering/results/corrupted_checksum.hex",
+      "SPDXID": "SPDXRef-File-f7a84b7d4b0b",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f9061b12922b3c8f9578e0ffdcbf7fefd794617a1d690a7212efe32fc02690fa"
+        }
+      ]
+    },
+    {
+      "fileName": "./reverse-engineering/results/mitigations.json",
+      "SPDXID": "SPDXRef-File-79454104154d",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5bd10410f7e050c281d81fcf4be59ecff7693c0fee554e080d4a84c40b632ba3"
+        }
+      ]
+    },
+    {
+      "fileName": "./reverse-engineering/results/recovery.json",
+      "SPDXID": "SPDXRef-File-fe913d445d6b",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d53057ee481753d9effdbefa2f10f5de5bc7ff9903c4456236062bbf4e71dfa1"
+        }
+      ]
+    },
+    {
+      "fileName": "./sandbox/README.md",
+      "SPDXID": "SPDXRef-File-b8675aed9a80",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "97214284ede27293705f9052d5e600be77865810283faccdaa8df3dcd902f0a5"
+        }
+      ]
+    },
+    {
+      "fileName": "./sandbox/results/summary.json",
+      "SPDXID": "SPDXRef-File-a9f9d389d21b",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0cf2be157badc03e31591d979676b6c5e0902a515ebb8f25c930940b7b313cb8"
+        }
+      ]
+    },
+    {
+      "fileName": "./sandbox/test_sandbox.py",
+      "SPDXID": "SPDXRef-File-84f20adb1c72",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f67b5bd531f823b5d7c2f5178a2057f49e3a105902aeb44c174e5fa173a04c1b"
+        }
+      ]
+    },
+    {
+      "fileName": "./sandbox/worker.c",
+      "SPDXID": "SPDXRef-File-59a362192e17",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "17b758cc22904cbc1ffb1e541360c13c46711e0c5edb9829910e8666fc2ccc71"
+        }
+      ]
+    },
+    {
+      "fileName": "./sdl/README.md",
+      "SPDXID": "SPDXRef-File-5121d1e8d2f0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f2d503a7d1be7b104c4e3a5e2455d3f6fc70cad713007ad5b4d63154c6101ccc"
+        }
+      ]
+    },
+    {
+      "fileName": "./sdl/THREAT_MODEL.md",
+      "SPDXID": "SPDXRef-File-e5c8bf0a6b17",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "465634ea822bf55452517ad723f3c838fa5daf2a4b0ef4f58a05f15f4edd56a0"
+        }
+      ]
+    },
+    {
+      "fileName": "./sdl/requirements-traceability.md",
+      "SPDXID": "SPDXRef-File-f074185551b0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5521fde5122c10574947e767620c261ffb43ec92b0301911d87ccdbb8b38938c"
+        }
+      ]
+    },
+    {
+      "fileName": "./sdl/results/sbom.spdx.json",
+      "SPDXID": "SPDXRef-File-b97802891690",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6793da14f2a9ce31bff3c08674e04e75576843a23919d5fdb31d448746f3831f"
+        }
+      ]
+    },
+    {
+      "fileName": "./sdl/results/secret-scan.json",
+      "SPDXID": "SPDXRef-File-1ccad23e940d",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7c0c7d1c1e305f7ef0b95f46bbaf3b05625e2f68013ce8359c925b080d35808b"
+        }
+      ]
+    },
+    {
+      "fileName": "./sdl/sbom.py",
+      "SPDXID": "SPDXRef-File-69b233112715",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5e5f2c610989d5715f6cfd5a6d92b76a53443a024fa6257d9c7ccc124d561c23"
+        }
+      ]
+    },
+    {
+      "fileName": "./sdl/secret_scan.py",
+      "SPDXID": "SPDXRef-File-bc976f3a4ef2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "367933a1410a03030530ada3fdc79b7884cb89375e7130dfae3028dae4341035"
+        }
+      ]
+    },
+    {
+      "fileName": "./service/README.md",
+      "SPDXID": "SPDXRef-File-68428fcece75",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d05e3871d36fe182adc431d2742557d6701a3fee487e617763597a75c37f17b7"
+        }
+      ]
+    },
+    {
+      "fileName": "./service/fuzz_service.py",
+      "SPDXID": "SPDXRef-File-4f4c790e9e98",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "59c45390a8ad380ec9eafe359ce1d81c448f42a47056cdf9d6b6a1d5152f1fd2"
+        }
+      ]
+    },
+    {
+      "fileName": "./service/results/summary.json",
+      "SPDXID": "SPDXRef-File-ed9a107ac8cf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e67ddef357874a58e061321203fe83ef7b3aa139468a9cb2ffaac405ca11a060"
+        }
+      ]
+    },
+    {
+      "fileName": "./service/server.py",
+      "SPDXID": "SPDXRef-File-8611c47ece8c",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "61e0affdd6c424c756e259f06d83067ae6901532ccff4f4e5f879e9130cbafaa"
+        }
+      ]
+    },
+    {
+      "fileName": "./static-analysis/README.md",
+      "SPDXID": "SPDXRef-File-837acede3015",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f0ffba8d5cdad0ba4351e85a887ebbbf10a79a5dc4ec11c789fa9fe023845f22"
+        }
+      ]
+    },
+    {
+      "fileName": "./static-analysis/codeql/npr-variant-queries.ql",
+      "SPDXID": "SPDXRef-File-99b942542aac",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fee090964ae0a081c0b0ec6b4f3d84ba752f85b9ca62ae942362a2e0ea9d6671"
+        }
+      ]
+    },
+    {
+      "fileName": "./static-analysis/results/evaluation.json",
+      "SPDXID": "SPDXRef-File-c42ee1d36aff",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d855e755b3da4e40957391d0f03de3d1e546f43767ea195dfcdef133cd2e2160"
+        }
+      ]
+    },
+    {
+      "fileName": "./static-analysis/semgrep.yml",
+      "SPDXID": "SPDXRef-File-8e1a17e253fa",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "34173e0760813d12a7200b95225a634b7844300da45a512911427c84e5c157b6"
+        }
+      ]
+    },
+    {
+      "fileName": "./static-analysis/variant_rules.py",
+      "SPDXID": "SPDXRef-File-b1ecf107392b",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d5b74b7627c3e87851f387172cdffac4ab3ae880578ce0531e9732dbee18d8fc"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/regressions/heap-buffer-overflow.hex",
+      "SPDXID": "SPDXRef-File-f97550690eab",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "05d8c73442f74218f54683aaf7b1bb037bc741eba4301ae8ec9a96d5b819b1e5"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/regressions/heap-buffer-overflow.txt",
+      "SPDXID": "SPDXRef-File-4e9e0f058b5a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0a00dff258bdbbc98e7f62649c73e6986525aa93b3bf361fe0fb1404242e540d"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/regressions/out-of-bounds-read.hex",
+      "SPDXID": "SPDXRef-File-6341b870f1ab",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "29a82c076df8bd18f5a888b8a5c542c4d44bcb06fa736af56f0967ba09969ca2"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/regressions/out-of-bounds-read.txt",
+      "SPDXID": "SPDXRef-File-52c5ab6181b4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "dc6bd610338b0599b4cac1a17db9b1183f1d5bf0f88aad6b0bdfcc7728668f9a"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/regressions/signed-integer-overflow.hex",
+      "SPDXID": "SPDXRef-File-16b1ac1cb632",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "250f694d81758b8b5ad22122f1d36e251307ca4771dd14f76dbc6f9c3d420687"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/regressions/signed-integer-overflow.txt",
+      "SPDXID": "SPDXRef-File-63c589c456f8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3e301848a368ffe86c79334f84d630ef3153b7edf5e1f7781b4605d917d40937"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/regressions/use-after-free.hex",
+      "SPDXID": "SPDXRef-File-12d0483f51f4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "af42ce1eb4d2e7edaf1823f377fb62fafb8e84c6f08fcda6ce2dc66f0e6138c1"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/regressions/use-after-free.txt",
+      "SPDXID": "SPDXRef-File-ae7caa9f37e9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f68f564a4370f628af8f7383b87d1c34d8ddd979ed495781ea11315d509ae95f"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/run_all.py",
+      "SPDXID": "SPDXRef-File-0f317dabeebb",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fe84c8a824ac94fcb6671bb93ccb9ac5231529909abf292041fab6ecba3299db"
+        }
+      ]
+    },
+    {
+      "fileName": "./tests/run_tests.py",
+      "SPDXID": "SPDXRef-File-88fd88a13f19",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1e799b7d0832348c3070ea471c8ba5493e59073c292ce92867931fcabf38b4ab"
+        }
+      ]
+    },
+    {
+      "fileName": "./tools/materialize_hex.py",
+      "SPDXID": "SPDXRef-File-3a4281f8dccf",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "baf820c6e6a8469a0c845dd59d344cb661be9e049e426e158b103adc041d32e5"
+        }
+      ]
+    },
+    {
+      "fileName": "./triage/evaluation.json",
+      "SPDXID": "SPDXRef-File-d914ddd856b6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8339de37274a724490b06bcfe028512d580bb98cfc9519bdabb7cadd9a0cc8ee"
+        }
+      ]
+    },
+    {
+      "fileName": "./triage/labels.json",
+      "SPDXID": "SPDXRef-File-7fad52e008ad",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "610a3a1832457155e9b9f565a0446ff245395abdb189cf412588235bd5e5b0fb"
+        }
+      ]
+    },
+    {
+      "fileName": "./triage/triage.py",
+      "SPDXID": "SPDXRef-File-969043f40a3a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "903cdd5fc2d33baa42535b646c9ef12215e791f7f7f2ffddb1d2d7b5bc92d6e3"
+        }
+      ]
+    }
+  ],
+  "hasExtractedLicensingInfos": [],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relatedSpdxElement": "SPDXRef-Package-lab",
+      "relationshipType": "DESCRIBES"
+    }
+  ],
+  "comment": "Zero third-party runtime dependencies: C11 + Python 3 stdlib only. External tools (gcc/clang/binutils/openssl) are build-time only."
+}

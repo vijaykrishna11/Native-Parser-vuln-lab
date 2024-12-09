@@ -1,0 +1,21 @@
+{"event": "truncated_frame", "src": "127.0.0.1", "ts": 1798440615.6151793}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.92, "ts": 1798440615.6274056}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.58, "ts": 1798440615.639608}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.63, "ts": 1798440615.6519518}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.44, "ts": 1798440615.66406}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.55, "ts": 1798440615.676183}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.48, "ts": 1798440615.6882677}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.62, "ts": 1798440615.700585}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.4, "ts": 1798440615.7126565}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.44, "ts": 1798440615.7247698}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.5, "ts": 1798440615.736866}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.52, "ts": 1798440615.7491767}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.51, "ts": 1798440615.7613008}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.44, "ts": 1798440615.773354}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.49, "ts": 1798440615.7854636}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.43, "ts": 1798440615.7974935}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.45, "ts": 1798440615.809592}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.54, "ts": 1798440615.8218598}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.58, "ts": 1798440615.8341703}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.67, "ts": 1798440615.8465781}
+{"event": "parse", "src": "127.0.0.1", "bytes": 81, "verdict": "ok", "worker_rc": 0, "latency_ms": 11.67, "ts": 1798440615.8589468}

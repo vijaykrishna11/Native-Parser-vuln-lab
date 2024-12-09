@@ -18,7 +18,7 @@
   (`campaigns/results-2026-12-28/summary.json`)
 
 ## Minimized reproducer
-`tests/regressions/heap-buffer-overflow.bin` (14 bytes):
+`tests/regressions/heap-buffer-overflow.hex` (14 bytes):
 ```
 4e505231 0100 0100 10 0300 00 0000
 "NPR1"   v1   1 rec  BLOB len=3  capacity=0, data=00 00
@@ -56,6 +56,6 @@ No other variant of the capacity-vs-copy-length pattern exists in the
 lab codebase. In `lab/fixed/npr.c` all copies are sized consistently.
 
 ## Regression test
-`tests/run_tests.py`: `heap-buffer-overflow.bin` must crash vuln with a
+`tests/run_tests.py`: `heap-buffer-overflow.hex` must crash vuln with a
 sanitizer report and pass clean on fixed. Part of `make test` (33/33
 checks passing at time of writing).

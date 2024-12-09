@@ -20,7 +20,7 @@
   within the first 512 executions of the 2026-12-28 campaign
 
 ## Minimized reproducer
-`tests/regressions/out-of-bounds-read.bin` (13 bytes):
+`tests/regressions/out-of-bounds-read.hex` (13 bytes):
 ```
 4e505231 0100 0100 11 0200 0f 00
 "NPR1"   v1   1 rec  INDEX len=2  index=15, data=00 (1 byte)
@@ -50,5 +50,5 @@ Searched `lab/vuln/npr.c` for every indexed buffer read:
 No other unchecked-index variant exists in the lab codebase.
 
 ## Regression test
-`tests/run_tests.py`: `out-of-bounds-read.bin` must crash vuln with a
+`tests/run_tests.py`: `out-of-bounds-read.hex` must crash vuln with a
 sanitizer report and pass clean on fixed. Part of `make test`.

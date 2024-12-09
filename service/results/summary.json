@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "name": "20 benign frames accepted",
+      "pass": true,
+      "detail": "ok=20"
+    },
+    {
+      "name": "wrong token rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "oversize frame rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "server alive+responsive after fuzz",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rate limit engages under burst",
+      "pass": true,
+      "detail": "limited=34"
+    },
+    {
+      "name": "vuln crash contained at service layer",
+      "pass": true,
+      "detail": "b'CONTAINED\\n'"
+    }
+  ],
+  "rate_limited_responses": 34,
+  "fuzz_frames_sent": 400,
+  "fuzz_responses": 400,
+  "server_crashes_or_hangs": 0,
+  "passed": 6,
+  "total": 6
+}

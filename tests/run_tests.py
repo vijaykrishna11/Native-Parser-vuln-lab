@@ -2,7 +2,7 @@
 """Regression tests for the NPR1 lab parsers.
 
   * Every seed in corpus/seeds/ parses OK (exit 0) on BOTH parsers.
-  * Every minimized crash in tests/regressions/*.bin crashes the vuln
+  * Every minimized crash in tests/regressions/*.hex crashes the vuln
     parser with a sanitizer report, and is handled cleanly by the fixed
     parser (exit 0 or graceful reject 2, no sanitizer report).
   * Malformed framing (bad magic, truncated header/record) is rejected
@@ -14,6 +14,8 @@ Exit code 0 = all pass, 1 = failure.
 import os
 import subprocess
 import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from common.hexio import read_hex_file
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VULN = os.path.join(ROOT, "build", "parse_vuln")
@@ -54,9 +56,9 @@ def main() -> int:
 
     seed_dir = os.path.join(ROOT, "corpus", "seeds")
     for name in sorted(os.listdir(seed_dir)):
-        if not name.endswith(".bin"):
+        if not name.endswith(".hex"):
             continue
-        data = open(os.path.join(seed_dir, name), "rb").read()
+        data = read_hex_file(os.path.join(seed_dir, name))
         for label, target in (("vuln", VULN), ("fixed", FIXED)):
             rc, stderr = run(target, data)
             check(f"seed {name} parses OK on {label}",
@@ -64,10 +66,10 @@ def main() -> int:
                   f"rc={rc} stderr={stderr[:200]}")
 
     reg_dir = os.path.join(ROOT, "tests", "regressions")
-    regressions = sorted(f for f in os.listdir(reg_dir) if f.endswith(".bin"))
+    regressions = sorted(f for f in os.listdir(reg_dir) if f.endswith(".hex"))
     check("at least one regression reproducer exists", len(regressions) > 0)
     for name in regressions:
-        data = open(os.path.join(reg_dir, name), "rb").read()
+        data = read_hex_file(os.path.join(reg_dir, name))
         rc, stderr = run(VULN, data)
         check(f"regression {name} crashes vuln with sanitizer report",
               is_sanitizer_crash(rc, stderr), f"rc={rc}")

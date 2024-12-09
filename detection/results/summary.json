@@ -1,0 +1,56 @@
+{
+  "window_seconds": 5.0,
+  "labelled_windows": {
+    "benign": 1,
+    "attack": 4
+  },
+  "per_rule": {
+    "auth-failure-burst": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25
+    },
+    "oversize-frame": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25
+    },
+    "parser-crash-contained": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25
+    },
+    "malformed-reject-spike": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    "rate-limit-engaged": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    "truncated-frame": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.25
+    }
+  },
+  "any_rule": {
+    "attack_windows_detected": 4,
+    "benign_windows_false_positive": 0
+  },
+  "fixture_source": "real service runs via service/fuzz_service.py (benign scenario vs auth/oversize/fuzz/rate-limit/contained-crash scenario)"
+}

@@ -1,0 +1,23 @@
+# Sigma-style detections (config-only translation of detection/rules.py;
+# no Sigma engine available locally, not run here).
+title: Parser service auth failure burst
+logsource: {product: npr-parser-service}
+detection:
+  selection: {event: auth_failure}
+  condition: selection | count() >= 5
+  timeframe: 60s
+level: medium
+---
+title: Parser service crash contained by sandbox
+logsource: {product: npr-parser-service}
+detection:
+  selection: {event: parse, verdict: contained}
+  condition: selection
+level: high
+---
+title: Parser service oversize frame
+logsource: {product: npr-parser-service}
+detection:
+  selection: {event: oversize_frame}
+  condition: selection
+level: medium

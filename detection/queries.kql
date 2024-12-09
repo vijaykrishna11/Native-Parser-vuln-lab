@@ -1,0 +1,28 @@
+// KQL analytics over parser-service telemetry (config-only: no Azure
+// Data Explorer / Sentinel workspace available locally; these mirror
+// the rules measured in detection/rules.py over the same schema).
+// Schema: ParserTelemetry(TimeGenerated, Event, SrcIp, Bytes, Verdict, LatencyMs)
+
+// Auth-failure burst per source (credential guessing)
+ParserTelemetry
+| where Event == "auth_failure"
+| summarize Failures = count() by SrcIp, bin(TimeGenerated, 1m)
+| where Failures >= 5
+
+// Sandbox-contained parser crashes (possible exploitation attempt)
+ParserTelemetry
+| where Event == "parse" and Verdict == "contained"
+| project TimeGenerated, SrcIp, Bytes, LatencyMs
+
+// Malformed-input spike: reject ratio per 5-minute window
+ParserTelemetry
+| where Event == "parse"
+| summarize Total = count(), Rejects = countif(Verdict == "reject")
+    by bin(TimeGenerated, 5m)
+| extend RejectRatio = todouble(Rejects) / Total
+| where Total >= 20 and RejectRatio > 0.5
+
+// p95 parse latency by verdict (performance / DoS signal)
+ParserTelemetry
+| where Event == "parse"
+| summarize P95LatencyMs = percentile(LatencyMs, 95) by Verdict, bin(TimeGenerated, 15m)

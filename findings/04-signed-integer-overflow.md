@@ -21,7 +21,7 @@
   within the first 512 executions of the 2026-12-28 campaign
 
 ## Minimized reproducer
-`tests/regressions/signed-integer-overflow.bin` (15 bytes):
+`tests/regressions/signed-integer-overflow.hex` (15 bytes):
 ```
 4e505231 0100 0100 13 0400 000000a2
 "NPR1"   v1   1 rec  ALLOC len=4  element_count=0xa2000000 (-1577058304)
@@ -51,5 +51,5 @@ Searched `lab/vuln/npr.c` for arithmetic on input-derived values:
   codebase.
 
 ## Regression test
-`tests/run_tests.py`: `signed-integer-overflow.bin` must crash vuln
+`tests/run_tests.py`: `signed-integer-overflow.hex` must crash vuln
 with a sanitizer report and pass clean on fixed. Part of `make test`.
