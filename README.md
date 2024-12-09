@@ -63,9 +63,10 @@ protecting one.
 > discovery, Windows/kernel exploitation, or production SOC
 > experience. The identity estate and AI test set are synthetic.
 > KQL/Sigma/CodeQL/Semgrep files are config-only translations of
-> rules measured locally. Applying the same loop to a real
-> open-source parser with responsible disclosure ("Track B") is
-> prepared in [`audit/`](audit/) and is the next step.
+> rules measured locally. The same loop has also been run on a real
+> open-source parser ("Track B", TinyXML2 11.0.0): 1,144,800
+> executions, no crash found, none claimed — see
+> [`audit/track-b/`](audit/track-b/).
 
 ## How it fits together
 
@@ -125,6 +126,7 @@ each module. Reproduce all of it with `make test-all`.
 | [`ai-security/`](ai-security/) | Prompt-injection + MCP tool-permission guardrails | 24 cases, precision/recall 1.0, FPR 0.0 | The assistant refuses trick notes every time in testing |
 | [`sdl/`](sdl/) | STRIDE model, traceability, SBOM, secret scan | 13 requirements traced, 0 third-party runtime deps, scan clean | Safety process and parts inventory, checked automatically |
 | [`crypto/`](crypto/) | TLS certificate-validation audit | 4/4 (valid accepted; self-signed/wrong-host/expired rejected) | Badge checks that turn away fakes |
+| [`audit/track-b/`](audit/track-b/) | Real-target fuzzing: TinyXML2 11.0.0 surfaces its OSS-Fuzz targets miss (explicit-length parse, whitespace modes, typed getters, printer round-trip, DeepCopy) | 1,144,800 executions / 900 s, 0 crashes, 0 timeouts; sampled coverage 69.83% of tinyxml2.cpp lines | Same trapped-package test, now on a real mailroom — it held |
 | [`tests/`](tests/) | Regression + master gate | `make test` 33/33; `make test-all` 13/13 module gates, 58 counted checks | Every trap kept as a permanent test |
 
 Fuzzing engine note: the local campaign used a deterministic Python
@@ -194,9 +196,11 @@ versions. CI permissions are least-privilege (`contents: read`).
 
 ## Limitations and roadmap
 
-- **Track B (next):** run the same loop on a real open-source C/C++
-  parser — threat model, audit, harness, campaign, responsible
-  disclosure. Prepared in [`audit/`](audit/); no real target fuzzed yet.
+- **Track B (done, clean):** TinyXML2 11.0.0 fuzzed through
+  under-covered surfaces — 1,144,800 executions, 0 crashes
+  ([`audit/track-b/`](audit/track-b/)). Strengthening it means
+  coverage-guided libFuzzer/AFL++ runs for hours and offering the
+  harness upstream; a clean 15-minute campaign is not proof of safety.
 - **Windows phase:** PE analysis, WinDbg/Ghidra on own binaries,
   Windows mitigations (ASLR/DEP/CFG) — not claimed today.
 - No Rust rewrite (no toolchain locally); Python reference parser is

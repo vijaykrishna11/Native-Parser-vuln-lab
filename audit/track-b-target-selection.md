@@ -1,10 +1,9 @@
 # Track B: Real Open-Source Target Selection (preparation only)
 
-Status: **preparation**. No real target has been fuzzed yet, and no
-vulnerability claims are made about any project named here. Candidate
-notes below are from general knowledge and are marked **verify before
-use** — maintenance status, existing fuzz coverage, and disclosure
-process must be re-checked at selection time.
+Status: **executed 2026-12-28** — see [`track-b/`](track-b/) for the
+evidence-based selection (TinyXML2 11.0.0), threat model, harness, and
+campaign results (1,144,800 executions, 0 crashes, no bug claimed).
+The preparation notes below are kept as the original criteria record.
 
 ## Selection criteria checklist
 

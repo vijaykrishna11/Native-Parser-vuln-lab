@@ -1,0 +1,2 @@
+<root xml:space="preserve">  spaced   text
+	<child>  inner  </child> tail </root>

@@ -13,7 +13,7 @@ discovery, Windows/kernel exploitation, or production SOC experience.
 
 | Security area | Module(s) | Evidence (actual run) | Remaining gap |
 |---|---|---|---|
-| Offensive research / vulnerability research | lab/, harness/, campaigns/, findings/, triage/, reverse-engineering/ | 35,328 fuzz execs/240.21s, 4 unique crashes = 4 planted classes, 13–15B minimized reproducers, triage 4/4, stripped-binary format+checksum recovered & oracle-verified | No real-target (Track B) bug yet; no Windows/kernel/WinDbg/Ghidra; bugs planted |
+| Offensive research / vulnerability research | lab/, harness/, campaigns/, findings/, triage/, reverse-engineering/, audit/track-b/ | 35,328 fuzz execs/240.21s, 4 unique crashes = 4 planted classes, 13–15B minimized reproducers, triage 4/4, stripped-binary format+checksum recovered & oracle-verified | Track B real-target campaign clean (TinyXML2 11.0.0, 1,144,800 execs, 0 crashes — no bug claimed); no Windows/kernel/WinDbg/Ghidra; lab bugs planted |
 | Mitigation & hardening | lab/fixed, sandbox/, differential/, static-analysis/, reverse-engineering/mitigations.py | seccomp+rlimits containment 6/6, differential 3,000 inputs 100% agreement, variant rules P/R 1.0 on labelled set, hardened-vs-unhardened readelf table | No Rust rewrite (no toolchain); no kernel mitigations (CFG/CET) |
 | Detection engineering / SOC | detection/, service/ telemetry | 6 windowed rules on real benign/attack fixtures, 0 benign-window FPs, 3/4 attack windows detected by ≥1 rule; Sigma+KQL translations | Small fixture set; KQL/Sigma not run in Sentinel/Sigma engine |
 | Incident response | ir/RUNBOOK.md | Runbook + tabletop with gaps recorded | Paper exercise only; no real incident, no paging/SOAR |

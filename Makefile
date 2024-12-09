@@ -14,7 +14,7 @@ CFLAGS  ?= -g -O1 -Wall -Wextra -fno-omit-frame-pointer
 SAN     := -fsanitize=address,undefined -fno-sanitize-recover=all
 INCLUDE := -Ilab/include
 BUILD   := build
-.PHONY: all test test-all seeds fuzz-libfuzzer coverage clean
+.PHONY: all test test-all seeds fuzz-libfuzzer coverage clean track-b track-b-campaign
 all: $(BUILD)/parse_vuln $(BUILD)/parse_fixed
 $(BUILD):
 	mkdir -p $(BUILD)
@@ -42,3 +42,14 @@ coverage: | $(BUILD)
 	rm -f npr.c.gcov
 clean:
 	rm -rf $(BUILD)
+
+# Track B: real open-source parser (TinyXML2 11.0.0, pinned). Needs
+# network on first fetch; deliberately NOT part of test-all/CI so the
+# master gate stays hermetic. Crash artifacts stay in build/ (ignored).
+track-b:
+	sh audit/track-b/build.sh
+track-b-campaign: track-b
+	python3 audit/track-b/run_campaign.py --target build/track-b/harness \
+	    --seeds build/track-b/seeds --seconds 900 --workers 4 \
+	    --crash-dir build/track-b/crashes \
+	    --out build/track-b/results.json
