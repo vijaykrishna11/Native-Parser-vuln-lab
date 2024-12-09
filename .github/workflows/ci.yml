@@ -1,12 +1,11 @@
 name: CI
-
 on:
   push:
   pull_request:
   schedule:
-    # Weekly longer fuzz run on the fixed parser.
     - cron: "17 5 * * 1"
-
+permissions:
+  contents: read
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -14,9 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build vuln + fixed parsers (gcc, ASan/UBSan)
         run: make all
-      - name: Regression tests
-        run: make test
-
+      - name: Full module test suite
+        run: make test-all
   libfuzzer-fixed:
     runs-on: ubuntu-latest
     steps:
@@ -25,8 +23,7 @@ jobs:
         run: make fuzz-libfuzzer
       - name: Short fuzz campaign on fixed parser (must pass clean)
         run: |
-          mkdir -p /tmp/fuzz-corpus
-          cp corpus/seeds/*.bin tests/regressions/*.bin /tmp/fuzz-corpus/
+          python3 tools/materialize_hex.py /tmp/fuzz-corpus corpus/seeds tests/regressions
           ./build/fuzz_npr_fixed -dict=harness/npr.dict \
             -max_total_time=60 -max_len=4096 -print_final_stats=1 \
             /tmp/fuzz-corpus
