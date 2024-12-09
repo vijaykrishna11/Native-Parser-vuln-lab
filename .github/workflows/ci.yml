@@ -10,7 +10,7 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build vuln + fixed parsers (gcc, ASan/UBSan)
         run: make all
       - name: Full module test suite
@@ -18,7 +18,7 @@ jobs:
   libfuzzer-fixed:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build libFuzzer harness against FIXED parser (clang)
         run: make fuzz-libfuzzer
       - name: Short fuzz campaign on fixed parser (must pass clean)
