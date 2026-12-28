@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/vijaykrishna11/Native-Parser-vuln-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/vijaykrishna11/Native-Parser-vuln-lab/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/vijaykrishna11/Native-Parser-vuln-lab/actions/workflows/codeql.yml/badge.svg)](https://github.com/vijaykrishna11/Native-Parser-vuln-lab/actions/workflows/codeql.yml)
+![checks](https://img.shields.io/badge/master%20gate-58%20checks-brightgreen)
+![track-b](https://img.shields.io/badge/Track%20B-TinyXML2%2011.0.0-blue)
+![licence](https://img.shields.io/badge/licence-MIT-lightgrey)
 
 **What this is:** one complete, working example of securing a small
 native C program that opens untrusted files — finding its bugs the way
@@ -12,6 +15,11 @@ It covers the main areas of the security engineering lifecycle —
 offensive research, mitigation, detection and response, identity,
 cloud/platform, AI security, application security/SDL, and supply
 chain — with code, tests, and measured results for each.
+
+![Animated walkthrough: an untrusted record file is fuzzed until crashes appear, crashes are triaged into four traps and patched, then the parser runs inside a sandbox service with detection alarms; below, the same loop runs on the real TinyXML2 parser](docs/assets/walkthrough.svg)
+
+> **Interactive version:** open [`docs/walkthrough.html`](docs/walkthrough.html)
+> in a browser for a clickable step-by-step tour with screenshots.
 
 ## In plain words
 
@@ -53,6 +61,23 @@ protecting one.
   threat list, an inventory of every part used (we use zero third-party
   runtime parts), and automatic checks that no passwords were left
   lying around in the code.
+
+## End-to-end walkaround
+
+### The researcher journey (find → fix → contain → detect)
+
+| Step | What happens | See it |
+|---|---|---|
+| 1. Fuzz | 35,328 malformed record files against the vulnerable parser under ASan/UBSan: 5,083 crash inputs, 0 timeouts. | ![Fuzz campaign measured results](docs/assets/campaign-results.png) |
+| 2. Triage + patch | Crashes cluster into exactly the 4 planted bug classes, minimized to 13–15 bytes. Same reproducer: vulnerable parser crashes, fixed parser rejects cleanly. | ![Vulnerable vs fixed parser on the same reproducer](docs/assets/cli-vuln-vs-fixed.png) |
+| 3. Contain | The fixed parser serves traffic only inside a seccomp + rlimits sandbox worker, behind token auth and frame/rate limits. Live demo responses below are real. | ![Parser service live demo](docs/assets/service-demo.png) |
+| 4. Detect | Six windowed rules watch the JSON telemetry: 0 benign false positives, attack windows detected (Sigma/KQL config-only). | ![Detection rules measured metrics](docs/assets/detection-metrics.png) |
+| 5. Real target | Track B repeats the loop on TinyXML2 11.0.0 surfaces its OSS-Fuzz targets miss: 1,144,800 executions, 0 crashes, none claimed. | ![Track B TinyXML2 campaign results](docs/assets/track-b-results.png) |
+| 6. Gate | Every module re-verified by one command, and again in CI with libFuzzer + CodeQL. | ![make test-all master gate, real run](docs/assets/test-all.png) |
+
+*Screenshots are rendered from live runs and measured result files of
+this repository (real service responses, campaign/detection JSON, and a
+real `make test-all` run; captured 2026-12-28).*
 
 ## Honest scope
 
@@ -147,6 +172,31 @@ Each finding has root cause (file:line), sanitizer evidence, campaign
 counts (1,345 / 1,372 / 1,094 / 1,272 of 5,083 crash inputs),
 minimized reproducer, variant analysis, and regression test.
 
+<details>
+<summary><b>Deep dive: why the sandbox proof is believable</b></summary>
+
+The worker installs a raw seccomp-BPF allowlist plus rlimits and
+`PR_SET_NO_NEW_PRIVS` before parsing. The 6/6 checks are adversarial,
+not ceremonial: valid input parses, malformed input is rejected, the
+vulnerable build's crash is contained by the parent, `open()` is
+blocked with EPERM, a 1 GiB allocation is blocked by `RLIMIT_AS`, and
+a spinning worker is killed. Median sandboxed overhead is ~11.6
+ms/input (n=100). Evidence: [`sandbox/`](sandbox/).
+
+</details>
+
+<details>
+<summary><b>Deep dive: campaign provenance (what engine, honestly)</b></summary>
+
+Local campaigns (lab and Track B) used a deterministic seeded Python
+mutational fuzzer driving gcc/g++ ASan/UBSan builds — clang libFuzzer
+runtimes are absent locally, so no local coverage-guided numbers are
+claimed. The libFuzzer harness runs in CI against the fixed parser.
+Seeds, dictionaries, campaign JSON, and minimized reproducers are all
+in-repo: [`campaigns/`](campaigns/), [`audit/track-b/`](audit/track-b/).
+
+</details>
+
 ## Quickstart
 
 ```sh
@@ -178,7 +228,7 @@ reverse-engineering/                          stripped-binary recovery, mitigati
 sandbox/ differential/ static-analysis/       mitigation & hardening
 service/ detection/ ir/                       platform ops, SOC, response
 identity/ ai-security/                        IAM attack paths, agent guardrails
-sdl/ crypto/ audit/ docs/                     SDL, supply chain, TLS, coverage map
+sdl/ crypto/ audit/ docs/                     SDL, supply chain, TLS, coverage map, visual tour
 tests/run_all.py                              master gate (make test-all)
 .github/                                      least-privilege CI, CodeQL, Dependabot
 ```

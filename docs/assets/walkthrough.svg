@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-label="Animated walkthrough: an untrusted record file is fuzzed until crashes appear, crashes are triaged and minimized, the parser is patched, then runs inside a sandbox service with detection. Below, the same loop runs on the real TinyXML2 parser.">
+  <rect width="1100" height="600" fill="#f7f8fa" rx="16"/>
+  <text x="40" y="52" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#14202e">From trapped package to protected mailroom</text>
+  <text x="40" y="84" font-family="system-ui,sans-serif" font-size="17" fill="#5b6b7d">Fuzzing finds the traps, triage explains them, the patch disarms them — then the clerk works in a locked room with alarms.</text>
+
+  <path d="M120 190 H980" stroke="#b9c6d4" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+  <g>
+    <rect x="-26" y="-20" width="52" height="40" rx="6" fill="#f2b04e" stroke="#b97a1e" stroke-width="2"/>
+    <path d="M-26 0 H26 M0 -20 V20" stroke="#b97a1e" stroke-width="2"/>
+    <text x="0" y="5" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#5c3d08" text-anchor="middle">NPR1</text>
+    <animateMotion dur="9s" repeatCount="indefinite" path="M120 190 H980"/>
+  </g>
+
+  <g font-family="system-ui,sans-serif" text-anchor="middle">
+    <g>
+      <rect x="30" y="230" width="180" height="100" rx="12" fill="#ffffff" stroke="#c9d4e0" stroke-width="2"/>
+      <text x="120" y="268" font-size="19" font-weight="700" fill="#14202e">1 · Fuzz</text>
+      <text x="120" y="296" font-size="15" fill="#5b6b7d">35,328 malformed files</text>
+      <animate attributeName="opacity" values="1;.55;1" dur="9s" repeatCount="indefinite" keyTimes="0;.12;.25"/>
+    </g>
+    <g>
+      <rect x="245" y="230" width="190" height="100" rx="12" fill="#fdecec" stroke="#d64545" stroke-width="2"/>
+      <text x="340" y="268" font-size="19" font-weight="700" fill="#14202e">2 · Triage</text>
+      <text x="340" y="296" font-size="15" fill="#7a3038">5,083 crashes → 4 traps</text>
+      <animate attributeName="opacity" values=".55;1;.55" dur="9s" repeatCount="indefinite" keyTimes="0;.3;.5"/>
+    </g>
+    <g>
+      <rect x="470" y="230" width="190" height="100" rx="12" fill="#fff4e0" stroke="#d98a1f" stroke-width="2"/>
+      <text x="565" y="268" font-size="19" font-weight="700" fill="#14202e">3 · Patch</text>
+      <text x="565" y="296" font-size="15" fill="#6e4a12">13–15-byte reproducers</text>
+      <animate attributeName="opacity" values=".55;1;.55" dur="9s" repeatCount="indefinite" keyTimes="0;.52;.7"/>
+    </g>
+    <g>
+      <rect x="695" y="230" width="190" height="100" rx="12" fill="#eaf2fd" stroke="#1665d8" stroke-width="2"/>
+      <text x="790" y="268" font-size="19" font-weight="700" fill="#14202e">4 · Sandbox</text>
+      <text x="790" y="296" font-size="15" fill="#40536a">seccomp + rlimits service</text>
+      <animate attributeName="opacity" values=".55;1;.55" dur="9s" repeatCount="indefinite" keyTimes="0;.72;.88"/>
+    </g>
+    <g>
+      <rect x="915" y="230" width="160" height="100" rx="12" fill="#e4f6e8" stroke="#2f9e57" stroke-width="2"/>
+      <text x="995" y="268" font-size="19" font-weight="700" fill="#14202e">5 · Detect</text>
+      <text x="995" y="296" font-size="15" fill="#2c5c3c">alarms, 0 false +</text>
+      <animate attributeName="opacity" values=".55;1;.55" dur="9s" repeatCount="indefinite" keyTimes="0;.88;1"/>
+    </g>
+  </g>
+
+  <g font-family="system-ui,sans-serif" font-size="15" font-weight="700">
+    <g opacity="0">
+      <rect x="262" y="130" width="156" height="34" rx="17" fill="#d64545"/>
+      <text x="340" y="152" fill="#ffffff" text-anchor="middle">✕ heap overflow</text>
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="9s" repeatCount="indefinite" keyTimes="0;.28;.36;.8;.95"/>
+    </g>
+    <g opacity="0">
+      <rect x="487" y="130" width="156" height="34" rx="17" fill="#d98a1f"/>
+      <text x="565" y="152" fill="#ffffff" text-anchor="middle">✓ fix + regression</text>
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="9s" repeatCount="indefinite" keyTimes="0;.5;.58;.85;.97"/>
+    </g>
+    <g opacity="0">
+      <rect x="712" y="130" width="156" height="34" rx="17" fill="#1665d8"/>
+      <text x="790" y="152" fill="#ffffff" text-anchor="middle">🔒 crash contained</text>
+      <animate attributeName="opacity" values="0;0;1;1;0" dur="9s" repeatCount="indefinite" keyTimes="0;.7;.78;.9;1"/>
+    </g>
+  </g>
+
+  <rect x="40" y="380" width="1020" height="170" rx="14" fill="#eef3f8" stroke="#c9d4e0" stroke-width="2"/>
+  <text x="70" y="425" font-family="system-ui,sans-serif" font-size="21" font-weight="700" fill="#14202e">Track B — same loop on a real parser: TinyXML2 11.0.0</text>
+  <text x="70" y="458" font-family="system-ui,sans-serif" font-size="16" fill="#40536a">1,144,800 executions through surfaces its OSS-Fuzz targets miss — explicit-length parse,</text>
+  <text x="70" y="484" font-family="system-ui,sans-serif" font-size="16" fill="#40536a">whitespace modes, typed getters, printer round-trip, DeepCopy. Result: 0 crashes, none claimed.</text>
+  <g font-family="system-ui,sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="70" y="500" width="200" height="34" rx="17" fill="#ffffff" stroke="#1665d8" stroke-width="2"/>
+    <text x="170" y="522" fill="#1665d8">fuzz real target</text>
+    <text x="292" y="522" fill="#5b6b7d">→</text>
+    <rect x="320" y="500" width="200" height="34" rx="17" fill="#ffffff" stroke="#d98a1f" stroke-width="2"/>
+    <text x="420" y="522" fill="#a86a10">triage honestly</text>
+    <text x="542" y="522" fill="#5b6b7d">→</text>
+    <rect x="570" y="500" width="240" height="34" rx="17" fill="#e4f6e8" stroke="#2f9e57" stroke-width="2"/>
+    <text x="690" y="522" fill="#2c5c3c">clean run, reported as clean</text>
+    <circle cx="880" cy="517" r="9" fill="#2f9e57">
+      <animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="900" y="522" fill="#40536a" text-anchor="start">13/13 gates · 58 checks · CI green</text>
+  </g>
+</svg>

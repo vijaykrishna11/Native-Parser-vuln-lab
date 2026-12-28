@@ -20,14 +20,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "e0239868ed44c2236c421ef12f04bc0a746acddb51dcd0c5e1f894ad61a72f56"
+          "checksumValue": "a4152b37652348293758badbe1457c2b5b132920f995daced9a6d9d2896e7f7f"
         }
       ]
     },
     {
       "name": "python3-stdlib",
       "SPDXID": "SPDXRef-Package-python",
-      "versionInfo": "Python 3.12.3",
+      "versionInfo": "Python 3.14.2",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false
     },
@@ -106,7 +106,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "65b2fb5dc326cfc8c7ce6f39bee43fc0defd2ea49c4ae40cd6f6861ebfdf4552"
+          "checksumValue": "0b7c633db433138f4d87733bfcbdba7940c372373c3d22b36ac8c8eef165f12b"
         }
       ]
     },
@@ -691,6 +691,86 @@
       ]
     },
     {
+      "fileName": "./docs/assets/campaign-results.png",
+      "SPDXID": "SPDXRef-File-b3e3f3565062",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c375d72990a663f4ccbb1a89e845ce739fc08d286a58ecbacb5442df105865d4"
+        }
+      ]
+    },
+    {
+      "fileName": "./docs/assets/cli-vuln-vs-fixed.png",
+      "SPDXID": "SPDXRef-File-5a25a8984796",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a1fbe5ab5817e0b12808f61eb8870ab5f1d34451f12817208e570489ed37b319"
+        }
+      ]
+    },
+    {
+      "fileName": "./docs/assets/detection-metrics.png",
+      "SPDXID": "SPDXRef-File-f5bdf625e52c",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a892489f4d7e727c4f9192047322d74647b715e25be3caf38191bc34243707ed"
+        }
+      ]
+    },
+    {
+      "fileName": "./docs/assets/service-demo.png",
+      "SPDXID": "SPDXRef-File-2cf6327037a7",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "17e5ac1976becc44844787ed60b3fc2fa9ef7249309a80b07b6e4605cbed9761"
+        }
+      ]
+    },
+    {
+      "fileName": "./docs/assets/test-all.png",
+      "SPDXID": "SPDXRef-File-6c71ebb4992b",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d8d6e0e0b3c19a904b2e049f7513bc3fb4a79f538067079931ff213e1e34c984"
+        }
+      ]
+    },
+    {
+      "fileName": "./docs/assets/track-b-results.png",
+      "SPDXID": "SPDXRef-File-1937bf247eab",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0e2eb472e6c24ead259becd838c818b0359241b587cd14e0bd9b8048c2dc25bf"
+        }
+      ]
+    },
+    {
+      "fileName": "./docs/assets/walkthrough.svg",
+      "SPDXID": "SPDXRef-File-40e16553f71a",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "585a604f452af45190ad28c73f0e128eaca73376ebe67ce41b492f2e56e698d4"
+        }
+      ]
+    },
+    {
+      "fileName": "./docs/walkthrough.html",
+      "SPDXID": "SPDXRef-File-eb603b54dbef",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a889b4a626c82ebab2fa428d85a3402e6a73b59690a534fd2ad409c0694ff358"
+        }
+      ]
+    },
+    {
       "fileName": "./findings/01-heap-buffer-overflow.md",
       "SPDXID": "SPDXRef-File-8ef891b0fe98",
       "checksums": [
@@ -1026,7 +1106,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "3287f70d02657bd43933a6e650cb1434d95a68e5c40e91789a6c99670f8bc629"
+          "checksumValue": "04f02f17d14a5b51fbf75a7f4a7e914ff59519b39176ccfc31d24f3fdae279ca"
         }
       ]
     },
@@ -1036,7 +1116,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "b73796d54d4d792bdba46c6da1871809d0cddd11359120cf45a091ff9a8a2eb4"
+          "checksumValue": "7e7787fcbedb3cbaced19bf223a3cbd5b96024f9fb2f234d4ce275dc65788745"
         }
       ]
     },

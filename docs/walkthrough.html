@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native Parser Lab — interactive walkthrough</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#f7f8fa;color:#14202e}
+  main{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:30px;margin:0 0 8px} p.lede{color:#5b6b7d;font-size:17px}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+  button{border:2px solid #c9d4e0;background:#fff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer}
+  button.active{border-color:#1665d8;background:#eaf2fd;font-weight:700}
+  .card{background:#fff;border:2px solid #c9d4e0;border-radius:16px;padding:24px}
+  .card img{max-width:100%;border-radius:12px;border:1px solid #dde5ee}
+  .nav{display:flex;justify-content:space-between;margin-top:20px}
+  .plain{background:#eef3f8;border-radius:12px;padding:14px 18px}
+  code{background:#eef3f8;padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>From trapped package to protected mailroom</h1>
+  <p class="lede">A clickable tour of the Native Parser Vulnerability Research Lab.
+  Think of the parser as a mailroom clerk opening packages from strangers — each step
+  shows how a trap is found, explained, disarmed, and then guarded against.</p>
+  <img src="assets/walkthrough.svg" alt="Animated walkthrough: fuzz, triage, patch, sandbox, detection, plus Track B on TinyXML2" style="max-width:100%">
+  <div class="steps" id="steps"></div>
+  <div class="card">
+    <h2 id="title"></h2>
+    <p id="body"></p>
+    <p class="plain" id="plain"></p>
+    <img id="shot" alt="">
+    <div class="nav">
+      <button id="prev">← Previous</button>
+      <button id="next">Next →</button>
+    </div>
+  </div>
+  <p style="color:#5b6b7d">Screenshots are rendered from live runs and measured result
+  files of this repository (captured 2026-12-28). The four lab bugs are planted
+  training targets, labelled in source — not discoveries in a real product.</p>
+</main>
+<script>
+const STEPS=[
+ {t:"1 · Fuzz — send trapped packages",b:"A deterministic mutational fuzzer drove the vulnerable parser under ASan/UBSan: 35,328 executions in 240.21 s, producing 5,083 crash inputs and 0 timeouts.",p:"Plain words: send the clerk thousands of malformed packages and watch which ones make them crash.",img:"assets/campaign-results.png",alt:"Fuzz campaign measured results"},
+ {t:"2 · Triage — sort crashes into traps",b:"5,083 crashes clustered into exactly 4 unique bug classes (heap buffer overflow, out-of-bounds read, use-after-free, signed integer overflow), each minimized to a 13–15-byte reproducer with a written finding.",p:"Plain words: sort the crash pile into 4 distinct traps and shrink each to its smallest example.",img:"assets/cli-vuln-vs-fixed.png",alt:"Vulnerable parser crashes, fixed parser rejects cleanly"},
+ {t:"3 · Patch — disarm every trap",b:"Each bug is fixed in the fixed parser (98.98% line coverage) and locked in as a regression test: 33/33 in the v1 suite. Variant-analysis rules then sweep for copies of the same pattern (precision/recall 1.0 on the labelled set).",p:"Plain words: teach the clerk to check every label, and keep each trapped package as a permanent test.",img:"assets/test-all.png",alt:"make test-all master gate, real run"},
+ {t:"4 · Sandbox service — the locked room",b:"The fixed parser runs behind a TCP service (token auth, frame/rate limits, JSON telemetry) and only ever inside a seccomp + rlimits worker: 6/6 containment checks, 400 protocol-fuzz frames with 0 crashes or hangs.",p:"Plain words: the clerk opens packages alone in a room with no keys — even a successful trap harms nobody else.",img:"assets/service-demo.png",alt:"Parser service live demo with real responses"},
+ {t:"5 · Detect — cameras and alarms",b:"Six windowed detection rules watch the service telemetry: 0 false positives on benign windows, attack windows detected, with Sigma/KQL translations labelled config-only. An IR runbook covers what happens next.",p:"Plain words: alarms that catch attacks without crying wolf on normal mail.",img:"assets/detection-metrics.png",alt:"Detection rules measured metrics"},
+ {t:"6 · Track B — same loop, real parser",b:"TinyXML2 11.0.0 was fuzzed through surfaces its OSS-Fuzz targets miss (explicit-length parse, whitespace modes, typed getters, printer round-trip, DeepCopy): 1,144,800 executions, 0 crashes. A clean run is reported as clean — not proof of safety.",p:"Plain words: run the same trapped-package test on a real mailroom. It held, and we say exactly that.",img:"assets/track-b-results.png",alt:"Track B TinyXML2 campaign results"},
+ {t:"7 · The whole gate, every push",b:"make test-all runs 13 module gates and 58 counted checks (sandbox, service, detection, identity, AI guardrails, SBOM, secret scan, TLS audit and more); CI also runs a libFuzzer campaign and CodeQL on every push.",p:"Plain words: every safety check in the building, re-run automatically before anything ships.",img:"assets/test-all.png",alt:"Master gate all pass"}
+];
+let i=0;
+const stepsEl=document.getElementById('steps');
+STEPS.forEach((s,n)=>{const b=document.createElement('button');b.textContent=s.t.split('—')[0].trim();b.onclick=()=>show(n);stepsEl.appendChild(b);});
+function show(n){i=Math.max(0,Math.min(STEPS.length-1,n));const s=STEPS[i];
+ document.getElementById('title').textContent=s.t;
+ document.getElementById('body').textContent=s.b;
+ document.getElementById('plain').textContent=s.p;
+ const img=document.getElementById('shot');img.src=s.img;img.alt=s.alt;
+ [...stepsEl.children].forEach((b,n2)=>b.classList.toggle('active',n2===i));}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+show(0);
+</script>
+</body>
+</html>
