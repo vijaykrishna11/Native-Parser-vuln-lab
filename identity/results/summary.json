@@ -1,0 +1,105 @@
+{
+  "estate": "synthetic sample_graph.json",
+  "entries": {
+    "internet": {
+      "blast_radius_nodes": [
+        "data:customer-records",
+        "data:telemetry-logs",
+        "internet",
+        "sp:parser-service",
+        "svc:parser"
+      ],
+      "blast_radius_size": 5,
+      "path_to_customer_records": [
+        "internet",
+        "svc:parser",
+        "sp:parser-service",
+        "data:customer-records"
+      ],
+      "path_to_owner": null
+    },
+    "user:bob": {
+      "blast_radius_nodes": [
+        "data:customer-records",
+        "data:telemetry-logs",
+        "sp:parser-service",
+        "user:bob"
+      ],
+      "blast_radius_size": 4,
+      "path_to_customer_records": [
+        "user:bob",
+        "sp:parser-service",
+        "data:customer-records"
+      ],
+      "path_to_owner": null
+    },
+    "user:carol": {
+      "blast_radius_nodes": [
+        "data:customer-records",
+        "data:telemetry-logs",
+        "role:contributor",
+        "role:owner",
+        "sp:ci-deployer",
+        "sp:parser-service",
+        "svc:parser",
+        "user:carol"
+      ],
+      "blast_radius_size": 8,
+      "path_to_customer_records": [
+        "user:carol",
+        "role:contributor",
+        "sp:ci-deployer",
+        "svc:parser",
+        "sp:parser-service",
+        "data:customer-records"
+      ],
+      "path_to_owner": [
+        "user:carol",
+        "role:contributor",
+        "role:owner"
+      ]
+    },
+    "svc:parser": {
+      "blast_radius_nodes": [
+        "data:customer-records",
+        "data:telemetry-logs",
+        "sp:parser-service",
+        "svc:parser"
+      ],
+      "blast_radius_size": 4,
+      "path_to_customer_records": [
+        "svc:parser",
+        "sp:parser-service",
+        "data:customer-records"
+      ],
+      "path_to_owner": null
+    }
+  },
+  "policy_findings": [
+    {
+      "principal": "user:bob",
+      "issue": "privilege-escalation-action",
+      "detail": "Microsoft.Authorization/roleAssignments/write"
+    },
+    {
+      "principal": "sp:ci-deployer",
+      "issue": "wildcard-action",
+      "detail": "* at /subscriptions/lab/resourceGroups/parser"
+    },
+    {
+      "principal": "user:bob",
+      "issue": "no-mfa",
+      "detail": "human identity without MFA"
+    },
+    {
+      "principal": "user:bob",
+      "issue": "stale-identity",
+      "detail": "last login 120d ago"
+    },
+    {
+      "principal": "sp:parser-service",
+      "issue": "stale-credential",
+      "detail": "credential age 400d"
+    }
+  ]
+}

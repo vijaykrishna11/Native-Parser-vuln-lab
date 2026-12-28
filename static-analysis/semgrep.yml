@@ -1,0 +1,36 @@
+# Semgrep rules (CI/config-only: semgrep is not installed locally, so
+# these have NOT been run on the dev machine; the Python engine in
+# variant_rules.py is the locally measured equivalent).
+rules:
+  - id: npr-unchecked-memcpy-capacity
+    languages: [c]
+    severity: ERROR
+    message: memcpy length not checked against allocation capacity (variant of planted BLOB bug)
+    pattern: |
+      $BUF = malloc($CAP);
+      ...
+      memcpy($BUF, $SRC, $LEN);
+  - id: npr-unchecked-payload-index
+    languages: [c]
+    severity: ERROR
+    message: payload-controlled index used without bounds check (variant of planted INDEX bug)
+    pattern: |
+      uint8_t $IDX = payload[0];
+      ...
+      $BUF[$IDX]
+  - id: npr-read-after-free
+    languages: [c]
+    severity: ERROR
+    message: buffer read after free (variant of planted LIFETIME bug)
+    pattern: |
+      free($BUF);
+      ...
+      $BUF[...]
+  - id: npr-signed-alloc-size
+    languages: [c]
+    severity: ERROR
+    message: signed 32-bit allocation-size multiplication (variant of planted ALLOC bug)
+    pattern: |
+      int32_t $TOTAL = $COUNT * $ELEM;
+      ...
+      malloc($TOTAL)

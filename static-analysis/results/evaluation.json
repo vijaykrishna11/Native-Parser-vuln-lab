@@ -1,0 +1,76 @@
+{
+  "labelled_files": [
+    {
+      "file": "lab/vuln/npr.c",
+      "expected": [
+        "heap-buffer-overflow",
+        "out-of-bounds-read",
+        "signed-integer-overflow",
+        "use-after-free"
+      ],
+      "found": [
+        "heap-buffer-overflow",
+        "out-of-bounds-read",
+        "signed-integer-overflow",
+        "use-after-free"
+      ],
+      "findings": [
+        {
+          "rule": "NPR-SA-001",
+          "bug_class": "heap-buffer-overflow",
+          "file": "/home/hatch/workspace/native-parser-vuln-lab/lab/vuln/npr.c",
+          "function": "handle_blob",
+          "line": 48,
+          "message": "memcpy length 'data_len' never compared to allocation size 'capacity'"
+        },
+        {
+          "rule": "NPR-SA-002",
+          "bug_class": "out-of-bounds-read",
+          "file": "/home/hatch/workspace/native-parser-vuln-lab/lab/vuln/npr.c",
+          "function": "handle_index",
+          "line": 67,
+          "message": "index 'index' from payload[0] used in array access with no bounds check"
+        },
+        {
+          "rule": "NPR-SA-003",
+          "bug_class": "use-after-free",
+          "file": "/home/hatch/workspace/native-parser-vuln-lab/lab/vuln/npr.c",
+          "function": "handle_lifetime",
+          "line": 85,
+          "message": "'buf' is read after free(buf) in handle_lifetime()"
+        },
+        {
+          "rule": "NPR-SA-004",
+          "bug_class": "signed-integer-overflow",
+          "file": "/home/hatch/workspace/native-parser-vuln-lab/lab/vuln/npr.c",
+          "function": "handle_alloc",
+          "line": 107,
+          "message": "signed 32-bit size computation 'total' with no range/overflow check"
+        }
+      ]
+    },
+    {
+      "file": "lab/fixed/npr.c",
+      "expected": [],
+      "found": [],
+      "findings": []
+    },
+    {
+      "file": "lab/cli/main.c",
+      "expected": [],
+      "found": [],
+      "findings": []
+    },
+    {
+      "file": "harness/fuzz_npr.c",
+      "expected": [],
+      "found": [],
+      "findings": []
+    }
+  ],
+  "true_positives": 4,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "precision": 1.0,
+  "recall": 1.0
+}

@@ -1,0 +1,24 @@
+{
+  "magic_u32_le": "0x5453594d",
+  "magic_ascii": "MYST",
+  "record_type": "0x42",
+  "fnv1a_prime": "0x1000193",
+  "fnv1a_offset_basis": "0x811c9dc5",
+  "checksum_xor_mask": "0xa5a5a5a5",
+  "elf_type": "DYN",
+  "stripped_no_symtab": true,
+  "interesting_strings": [
+    "REJECT"
+  ],
+  "oracle_verdicts": {
+    "candidate_valid": {
+      "exit_code": 0,
+      "stdout": "OK"
+    },
+    "corrupted_checksum": {
+      "exit_code": 2,
+      "stdout": "REJECT"
+    }
+  },
+  "recovery_verified": true
+}

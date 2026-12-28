@@ -8,3 +8,7 @@ leak-*
 timeout-*
 oom-*
 .DS_Store
+*.bin
+*.key
+*.pem
+*.crt

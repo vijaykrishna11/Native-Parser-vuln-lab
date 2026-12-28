@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Minimize unique crash inputs from a campaign and install regressions.
 
-For each unique crash in <campaign>/crashes/*.bin, delta-minimize the
+For each unique crash in <campaign>/crashes/*.hex, delta-minimize the
 input while preserving the exact dedup key (bug class + top-3 frames)
 on the vuln parser: try removing chunks (halving down to single bytes),
 then zeroing bytes. The minimized input is verified to still crash the
 vuln parser with the same key and to NOT crash the fixed parser
 (graceful exit 0/2, no sanitizer report). Verified reproducers are
-written to tests/regressions/<bug-class>.bin (one per bug class; if a
+written to tests/regressions/<bug-class>.hex (one per bug class; if a
 class has multiple clusters, the smallest reproducer wins) and a
 minimized.json manifest is written into the campaign directory.
 
@@ -26,6 +26,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "triage"))
 import triage  # noqa: E402
+sys.path.insert(0, ROOT)
+from common.hexio import read_hex_file, write_hex_file
 
 ENV = dict(os.environ,
            ASAN_OPTIONS="abort_on_error=1:allocator_may_return_null=1:detect_leaks=0",
@@ -156,9 +158,9 @@ def main() -> int:
     labels = {}
     best_by_class = {}
     for name in sorted(os.listdir(crash_dir)):
-        if not name.endswith(".bin"):
+        if not name.endswith(".hex"):
             continue
-        original = open(os.path.join(crash_dir, name), "rb").read()
+        original = read_hex_file(os.path.join(crash_dir, name))
         key, stderr = crash_key(vuln, original)
         if key is None:
             print(f"{name}: no longer crashes, skipping")
@@ -190,14 +192,13 @@ def main() -> int:
                 best_by_class[expected] = (len(minimized), minimized, min_stderr)
 
     for bug_class, (_size, data, stderr) in sorted(best_by_class.items()):
-        reg_path = os.path.join(regressions, f"{bug_class}.bin")
-        with open(reg_path, "wb") as fh:
-            fh.write(data)
+        reg_path = os.path.join(regressions, f"{bug_class}.hex")
+        write_hex_file(reg_path, data)
         report_name = f"{bug_class}.txt"
         with open(os.path.join(regressions, report_name), "w") as fh:
             fh.write(stderr)
         labels[report_name] = bug_class
-        print(f"regression: tests/regressions/{bug_class}.bin ({len(data)} bytes)")
+        print(f"regression: tests/regressions/{bug_class}.hex ({len(data)} bytes)")
 
     with open(os.path.join(campaign, "minimized.json"), "w") as fh:
         json.dump(manifest, fh, indent=2)

@@ -1,0 +1,13 @@
+// Identity-misuse KQL (config-only; mirrors identity/attack_path.py checks).
+// Dormant accounts suddenly active
+SigninLogs
+| summarize LastSeen = max(TimeGenerated) by UserPrincipalName
+| where LastSeen < ago(90d)
+// Role assignment grants (privilege escalation signal)
+AzureActivity
+| where OperationNameValue == "Microsoft.Authorization/roleAssignments/write"
+| project TimeGenerated, Caller, ResourceGroup, ActivityStatusValue
+// Service-principal sign-ins from unusual locations
+AADServicePrincipalSignInLogs
+| summarize Locations = dcount(Location) by ServicePrincipalName, bin(TimeGenerated, 1d)
+| where Locations > 3

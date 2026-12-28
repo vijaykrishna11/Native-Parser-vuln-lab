@@ -36,6 +36,8 @@ from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "triage"))
+sys.path.insert(0, ROOT)
+from common.hexio import read_hex_file, write_hex_file
 import triage  # noqa: E402
 
 INTERESTING_BYTES = [0, 1, 2, 3, 7, 8, 15, 16, 17, 31, 32, 63, 64, 127, 128, 255]
@@ -143,8 +145,8 @@ def main() -> int:
     args = ap.parse_args()
 
     seed_dir = os.path.join(ROOT, "corpus", "seeds")
-    seeds = [open(os.path.join(seed_dir, f), "rb").read()
-             for f in sorted(os.listdir(seed_dir)) if f.endswith(".bin")]
+    seeds = [read_hex_file(os.path.join(seed_dir, f))
+             for f in sorted(os.listdir(seed_dir)) if f.endswith(".hex")]
     rng = random.Random(args.seed)
 
     crash_dir = os.path.join(args.out, "crashes")
@@ -172,8 +174,7 @@ def main() -> int:
                     unique_counts[key] += 1
                     if key not in unique:
                         slug = triage.cluster_hash(parsed)
-                        with open(os.path.join(crash_dir, f"{slug}.bin"), "wb") as fh:
-                            fh.write(data)
+                        write_hex_file(os.path.join(crash_dir, f"{slug}.hex"), data)
                         with open(os.path.join(crash_dir, f"{slug}.txt"), "w") as fh:
                             fh.write(stderr)
                         unique[key] = {
