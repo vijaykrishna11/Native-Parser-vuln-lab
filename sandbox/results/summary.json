@@ -35,8 +35,8 @@
   "total": 6,
   "overhead": {
     "inputs": 100,
-    "sandboxed_median_ms": 11.434,
-    "plain_cli_asan_median_ms": 12.217,
+    "sandboxed_median_ms": 11.381,
+    "plain_cli_asan_median_ms": 11.903,
     "note": "plain CLI is the ASan/UBSan build; sandbox worker is hardened non-ASan, so this bounds fork+seccomp cost, not a like-for-like parser race"
   },
   "seccomp": "raw BPF allowlist installed in child (PR_SET_NO_NEW_PRIVS + SECCOMP_SET_MODE_FILTER); blocked-open self-test is the evidence it is enforced"

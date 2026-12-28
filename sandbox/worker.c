@@ -4,7 +4,10 @@
  * _exit()s with the parser verdict. A crash in the child is contained:
  * the parent reports it and exits 3. Self-test modes prove the sandbox
  * actually blocks: --selftest-blocked (open must fail EPERM),
- * --selftest-alloc (1 GiB malloc must fail under RLIMIT_AS),
+ * --selftest-alloc (1 GiB mmap must fail under RLIMIT_AS; explicit
+ * mmap without MAP_NORESERVE, because glibc malloc may reserve with
+ * MAP_NORESERVE and succeed under overcommit heuristics on some
+ * kernels/runners even though the memory is not actually available),
  * --selftest-spin (infinite loop must be killed by RLIMIT_CPU). */
 #define _GNU_SOURCE
 #include "npr.h"
@@ -18,6 +21,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
 #include <sys/prctl.h>
 #include <sys/resource.h>
 #include <sys/syscall.h>
@@ -54,7 +58,7 @@ static int install_seccomp(void) {
     return (int)syscall(__NR_seccomp, SECCOMP_SET_MODE_FILTER, 0, &fprog);
 }
 
-static void apply_rlimits(void) {
+static int apply_rlimits(void) {
     struct rlimit rl;
     rl = (struct rlimit){1, 1};            setrlimit(RLIMIT_CPU, &rl);
     /* ASan builds need a far larger virtual reservation; allow the
@@ -62,10 +66,12 @@ static void apply_rlimits(void) {
     const char *as_env = getenv("NPR_SANDBOX_AS_MB");
     unsigned long as_mb = as_env ? strtoul(as_env, NULL, 10) : 256ul;
     if (as_mb < 16 || as_mb > 65536) as_mb = 256;
-    rl = (struct rlimit){as_mb<<20, as_mb<<20}; setrlimit(RLIMIT_AS, &rl);
+    rl = (struct rlimit){as_mb<<20, as_mb<<20};
+    if (setrlimit(RLIMIT_AS, &rl) != 0) return -1;
     rl = (struct rlimit){16, 16};          setrlimit(RLIMIT_NOFILE, &rl);
     rl = (struct rlimit){0, 0};            setrlimit(RLIMIT_FSIZE, &rl);
     rl = (struct rlimit){0, 0};            setrlimit(RLIMIT_CORE, &rl);
+    return 0;
 }
 
 static uint8_t *read_all(size_t *out_len) {
@@ -92,15 +98,27 @@ int main(int argc, char **argv) {
     pid_t pid = fork();
     if (pid < 0) return 1;
     if (pid == 0) {  /* child: sandbox, then work */
-        apply_rlimits();
+        if (apply_rlimits() != 0) _exit(91);
         if (install_seccomp() != 0) _exit(90);
         if (strcmp(mode, "--selftest-blocked") == 0) {
             int fd = open("/etc/passwd", O_RDONLY);
             _exit(fd < 0 && errno == EPERM ? 42 : 43);
         }
         if (strcmp(mode, "--selftest-alloc") == 0) {
-            void *p = malloc(1u << 30);
-            _exit(p == NULL ? 42 : 43);
+            /* Deterministic across kernels/runners: a plain mmap is
+             * accounted against RLIMIT_AS and must fail with ENOMEM
+             * when it exceeds the cap. (malloc(1 GiB) returned NULL
+             * locally but a non-NULL pointer on the GitHub runner,
+             * where glibc's MAP_NORESERVE reservation + overcommit
+             * heuristic let it "succeed" without backing memory.)
+             * 42 = blocked as required; 43 = allocation genuinely
+             * succeeded (sandbox failure); 44 = unexpected error. */
+            errno = 0;
+            void *p = mmap(NULL, 1ul << 30, PROT_READ | PROT_WRITE,
+                           MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+            if (p == MAP_FAILED) _exit(errno == ENOMEM ? 42 : 44);
+            munmap(p, 1ul << 30);
+            _exit(43);
         }
         if (strcmp(mode, "--selftest-spin") == 0) {
             volatile unsigned long x = 0;
