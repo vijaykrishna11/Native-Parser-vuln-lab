@@ -40,7 +40,7 @@ make test-all   # v1 regression suite + every module gate
 **Mitigation (green team)** — `sandbox/`, `differential/`, `static-analysis/`
 - Seccomp-BPF allowlist + rlimits + no-new-privs worker: **6/6**
   checks (crash contained, `open()` blocked EPERM, 1 GiB alloc
-  blocked, spin killed); median 11.6 ms/input sandboxed
+  blocked, spin killed); median ~11.4 ms/input sandboxed
 - Differential testing vs memory-safe Python oracle: **3,000 inputs,
   100% accept/reject agreement**, 0 mismatches
 - Variant-analysis rules: precision/recall **1.0** on labelled files
