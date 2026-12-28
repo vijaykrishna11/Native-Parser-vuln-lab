@@ -1,0 +1,27 @@
+# CodeQL analysis (CI-only; CodeQL is not installed on the dev machine,
+# so local static-analysis evidence comes from static-analysis/).
+name: CodeQL
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "23 6 * * 1"
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [c-cpp, python]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+      - name: Build C targets for CodeQL extraction
+        if: matrix.language == 'c-cpp'
+        run: make all
+      - uses: github/codeql-action/analyze@v3
