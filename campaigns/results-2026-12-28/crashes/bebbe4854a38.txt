@@ -1,0 +1,8 @@
+lab/vuln/npr.c:115:13: runtime error: signed integer overflow: -1560281217 * 64 cannot be represented in type 'int'
+    #0 0x5a55002478b0 in handle_alloc lab/vuln/npr.c:115
+    #1 0x5a55002483ed in npr_parse lab/vuln/npr.c:159
+    #2 0x5a5500248985 in main lab/cli/main.c:61
+    #3 0x7399bc60e1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x7399bc60e28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x5a5500247444 in _start (/home/hatch/workspace/native-parser-vuln-lab/build/parse_vuln+0x3444) (BuildId: 77b3d0729dc204e9ab24d02af548f3c9756580ea)
+

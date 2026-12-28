@@ -1,0 +1,6 @@
+{
+  "heap-buffer-overflow.txt": "heap-buffer-overflow",
+  "out-of-bounds-read.txt": "out-of-bounds-read",
+  "signed-integer-overflow.txt": "signed-integer-overflow",
+  "use-after-free.txt": "use-after-free"
+}
